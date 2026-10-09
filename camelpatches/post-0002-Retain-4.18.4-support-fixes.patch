@@ -1,0 +1,85 @@
+From 3e7976af81a9549fcf2868bcc5f33d126e20877e Mon Sep 17 00:00:00 2001
+From: Federico Mariani <federico.mariani.1990@gmail.com>
+Date: Fri, 9 Oct 2026 15:40:18 +0200
+Subject: [PATCH] Restore overlooked 4.18.4 downstream launcher and support
+ resources
+
+---
+ docs/user-manual/modules/ROOT/pages/camel-jbang.adoc  |  4 ++++
+ .../camel-launcher/src/main/resources/bin/camel.bat   | 11 +++++------
+ .../camel-launcher/src/main/resources/bin/camel.sh    |  3 ++-
+ .../MicroprofileLRALocalContainerInfraService.java    |  6 ++++++
+ 4 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/docs/user-manual/modules/ROOT/pages/camel-jbang.adoc b/docs/user-manual/modules/ROOT/pages/camel-jbang.adoc
+index a4576d36a531..5666639abc3f 100644
+--- a/docs/user-manual/modules/ROOT/pages/camel-jbang.adoc
++++ b/docs/user-manual/modules/ROOT/pages/camel-jbang.adoc
+@@ -796,6 +796,10 @@ such as:
+ camel run foo.java --dep=camel-saxon
+ ----
+ 
++The `camel:` and `camel-` shorthand forms use the dependency coordinates in the Camel catalog when available.
++For artifacts absent from the catalog, they use the running Camel version.
++An explicit Maven coordinate keeps the version you specify.
++
+ You can specify multiple dependencies separated by comma:
+ 
+ [source,bash]
+diff --git a/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.bat b/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.bat
+index a1e6db7d5566..d5824b5acc1f 100644
+--- a/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.bat
++++ b/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.bat
+@@ -49,12 +49,11 @@ goto error
+ @REM Set JVM options if specified
+ if "%JAVA_OPTS%" == "" set JAVA_OPTS=-Xmx512m
+ 
+-@REM Find the JAR file
+-dir /b "%BASEDIR%\camel-launcher-*.jar" > nul 2>&1
+-if not errorlevel 1 (
+-  for /f "tokens=*" %%j in ('dir /b "%BASEDIR%\camel-launcher-*.jar"') do set LAUNCHER_JAR=%BASEDIR%\%%j
+-) else (
+-  for %%i in ("%BASEDIR%\camel-launcher-*.jar") do set LAUNCHER_JAR=%%i
++@REM Find the JAR file (skip -sources.jar)
++set LAUNCHER_JAR=
++for %%j in (%BASEDIR%\camel-launcher-*.jar) do (
++  echo %%~nxj | findstr /i "\-sources" > nul
++  if errorlevel 1 if not defined LAUNCHER_JAR set LAUNCHER_JAR=%%j
+ )
+ 
+ @REM Execute Camel JBang
+diff --git a/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.sh b/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.sh
+index 9e72387549bd..b1cd20570a75 100644
+--- a/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.sh
++++ b/dsl/camel-jbang/camel-launcher/src/main/resources/bin/camel.sh
+@@ -89,8 +89,9 @@ then
+   REPO="$BASEDIR"
+ fi
+ 
+-# Set the classpath to the JAR file
++# Set the classpath to the JAR file (skip -sources.jar)
+ for f in "$BASEDIR"/camel-launcher-*.jar; do
++  case "$f" in *-sources.jar) continue ;; esac
+   if [ -f "$f" ]; then
+     CLASSPATH="$f"
+     break
+diff --git a/test-infra/camel-test-infra-microprofile-lra/src/main/java/org/apache/camel/test/infra/microprofile/lra/services/MicroprofileLRALocalContainerInfraService.java b/test-infra/camel-test-infra-microprofile-lra/src/main/java/org/apache/camel/test/infra/microprofile/lra/services/MicroprofileLRALocalContainerInfraService.java
+index c371e3bc1b63..03cd8520eb17 100644
+--- a/test-infra/camel-test-infra-microprofile-lra/src/main/java/org/apache/camel/test/infra/microprofile/lra/services/MicroprofileLRALocalContainerInfraService.java
++++ b/test-infra/camel-test-infra-microprofile-lra/src/main/java/org/apache/camel/test/infra/microprofile/lra/services/MicroprofileLRALocalContainerInfraService.java
+@@ -64,6 +64,12 @@ public class MicroprofileLRALocalContainerInfraService
+                 super(DockerImageName.parse(imageName));
+ 
+                 withNetworkAliases(networkAlias)
++                        // Shorten the Narayana recovery period so that failed LRA
++                        // participant callbacks are retried quickly in tests
++                        // (default: periodicRecoveryPeriod=120s, recoveryBackoffPeriod=10s).
++                        .withEnv("JAVA_TOOL_OPTIONS",
++                                "-Dcom.arjuna.ats.arjuna.recovery.periodicRecoveryPeriod=2 "
++                                                      + "-Dcom.arjuna.ats.arjuna.recovery.recoveryBackoffPeriod=1")
+                         .waitingFor(Wait.forListeningPort())
+                         .waitingFor(Wait.forLogMessage(".*lra-coordinator-quarkus.*Listening on.*", 1));
+ 
+-- 
+2.54.0 (Apple Git-157)
+

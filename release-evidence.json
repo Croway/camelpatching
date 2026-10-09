@@ -11,19 +11,19 @@
   },
   "community_artifacts": "Verified Apache release staging repositories; not yet published on Maven Central",
   "configuration": "Target build configurations absent; previous 4.18.4 repository set used provisionally",
-  "test_execution": "Full reactors with test compilation, test execution skipped except Kamelets and focused regression tests",
+  "test_execution": "Final full dependency-chain rebuild executed with -DskipTests, including Kamelets; earlier catalog/focused checks remain recorded below.",
   "builds": [
     {
       "stage": "camel-build-fresh",
       "repository": "camel",
       "exit_code": 0,
-      "seconds": 114
+      "seconds": 112
     },
     {
       "stage": "kamelets-build",
       "repository": "camel-kamelets",
       "exit_code": 0,
-      "seconds": 8
+      "seconds": 7
     },
     {
       "stage": "fuse-components-build",
@@ -77,7 +77,7 @@
       "stage": "camel-launcher-build",
       "repository": "camel-launcher",
       "exit_code": 0,
-      "seconds": 9
+      "seconds": 10
     },
     {
       "stage": "camel-upgrade-recipes-build",
@@ -108,12 +108,12 @@
     {
       "repository": "camel",
       "branch": "camel-4.18.5-branch",
-      "commit": "ffaa1ba7b455fce747a4608e2cc710f6d315862d"
+      "commit": "3e7976af81a9549fcf2868bcc5f33d126e20877e"
     },
     {
       "repository": "camel-spring-boot",
       "branch": "camel-spring-boot-4.18.5-branch",
-      "commit": "62154bf013998a45350869b84e0569ecf8563496"
+      "commit": "945286770bec3fdc58c1c3491b9557997dab46a2"
     },
     {
       "repository": "camel-kamelets",
@@ -181,7 +181,13 @@
     "kamelet_catalog_tests": {
       "tests": 17,
       "failures": 0
-    }
+    },
+    "csb_productized_starter_descriptors": 261,
+    "csb_community_starter_descriptors": 389,
+    "invalid_starter_versions": 0,
+    "archetype_README_present": true,
+    "soap_JAAS_resource_present": true,
+    "remaining_missing_applicable_backports": 0
   },
   "scripts_verified": [
     "Python compilation and help",
@@ -189,6 +195,9 @@
     "Refusal of rejected partial patches",
     "Empty-commit handling",
     "Pre-patch checks against versioned upstream tags",
-    "Post-patch checks against generated trees"
-  ]
+    "Post-patch checks against generated trees",
+    "CSB catalog normalization is idempotent on built source",
+    "Additional support patches reverse-check against final release trees"
+  ],
+  "history_audit": "history-audit-4.18.4.json"
 }

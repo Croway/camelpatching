@@ -1,0 +1,471 @@
+{
+  "version": "4.18.5",
+  "compared_with": "4.18.4",
+  "method": "Audit all non-merge previous downstream commits plus final tag-to-midstream content; compare retained source, POMs, scripts, documentation, test resources, product policy, and packaged catalogs. Account for equivalent and superseding target upstream fixes.",
+  "repositories": {
+    "camel": {
+      "previous_upstream": "camel-4.18.4",
+      "previous_midstream": "3321bbc39d5ee49a5c69a847730d9ffa0c4f9bd1",
+      "target_upstream": "camel-4.18.5",
+      "commit_count": 56,
+      "audited_commits": [
+        {
+          "commit": "3321bbc39d5ee49a5c69a847730d9ffa0c4f9bd1",
+          "subject": "CAMEL-25270: Resolve Camel shorthand dependencies from catalog (4.18.4) (#3194)"
+        },
+        {
+          "commit": "4d8507eb57a06d958808dbf0db67816505376155",
+          "subject": "[backport camel-4.18.x] chore(deps): Bump jetty-version to 12.1.12"
+        },
+        {
+          "commit": "77234392fd753bcc5be0a0760768cf5d1e6adcbe",
+          "subject": "Upgrade netty to 4.1.138.Final"
+        },
+        {
+          "commit": "21586562e75e0175f9a304946b6a177b7a271778",
+          "subject": "Upgrade jackson version to 2.21.6"
+        },
+        {
+          "commit": "2df56eaa72428ccd224986f97bbda0dfda9cfa57",
+          "subject": "Upgrade CXF to 4.1.8"
+        },
+        {
+          "commit": "ac3349fc68ba73d9fbdc1c39736dbd18accb008e",
+          "subject": "chore: Adapt camel-pqc to Bouncy Castle 1.85 algorithm renames"
+        },
+        {
+          "commit": "180b4ad5f25c16b0d30980dca9785bf5ebd1dc64",
+          "subject": "Upgrade bouncycastle to 1.85"
+        },
+        {
+          "commit": "261890f77dca351a83040351f87186d5a425c5b1",
+          "subject": "Upgrade httpclient5 to 5.5.2"
+        },
+        {
+          "commit": "6a0631626bd09351ed51e8238e56722b106c2914",
+          "subject": "Upgrade zstd-jni to 1.5.7-16"
+        },
+        {
+          "commit": "094ca957918db06a235f2c2b754171951ad5481a",
+          "subject": "RHBAC-497: Keep pipelined MLLP message split across reads after a line feed"
+        },
+        {
+          "commit": "c0d5564f03c00ad477c8f0b8feee67b7e0c82258",
+          "subject": "Upgrade micrometer to 1.17.1 and micrometer-tracing to 1.7.1"
+        },
+        {
+          "commit": "f20011e92a0ff091e1050674f6e74d7f5ef06189",
+          "subject": "Upgrade sshd to 2.19.0"
+        },
+        {
+          "commit": "4ccb90478f403757ee42c1d51c712a3f750c967b",
+          "subject": "RHBAC-497: Handle pipelined MLLP messages (#3162)"
+        },
+        {
+          "commit": "4d5d0e6d0cac060a04fed76d8c0f27638d51d114",
+          "subject": "Upgrade netty version to 4.1.137.Final"
+        },
+        {
+          "commit": "94916141ba833bd32b7e5fa08ec1c42e59071879",
+          "subject": "CSB-9906: Remove obsolete Netty 4.2 property"
+        },
+        {
+          "commit": "0ae90e38e354d11e446e711af30e1afac129965e",
+          "subject": "Finalize 4.18.4 product excludes configuration"
+        },
+        {
+          "commit": "140d378f22e84fb6286238acdb66abb962b4742a",
+          "subject": "Run prod-maven-plugin for 4.18.4"
+        },
+        {
+          "commit": "29dda2f7605c43c78f53f2c23fdb0bb9d69fca40",
+          "subject": "Restore downstream product configuration"
+        },
+        {
+          "commit": "0442108bc6188a8c9a9b82b278f4d910e987ff37",
+          "subject": "Change versions to 4.18.4-SNAPSHOT"
+        },
+        {
+          "commit": "3a4d1a76087daeef5a9a040670c8d6ba5987051f",
+          "subject": "Bump org.jsoup:jsoup from 1.22.1 to 1.23.1"
+        },
+        {
+          "commit": "f09427880e1b4b8306408344eb6cb3ff4b294479",
+          "subject": "CAMEL-23931: Fix -Dcamel.jbang.quarkus.platform.url system property ignored in export"
+        },
+        {
+          "commit": "7aad0e7ec5c84e2e31ca4e3019a56d2551983434",
+          "subject": "CAMEL-23905: Fix flaky LRAFailuresIT"
+        },
+        {
+          "commit": "979c8c80d03f325dcaba3dffd5082aed519d4796",
+          "subject": "CAMEL-23905: Fix flaky LRAFailuresIT by replacing setResultWaitTime with Awaitility (#24418)"
+        },
+        {
+          "commit": "1b02ea5c23ff56871917fce5f3f14a4a6abfa273",
+          "subject": "CAMEL-24147: camel-lra - URL-encode callback query parameters and fix parseQuery split"
+        },
+        {
+          "commit": "4e1e3d13ab37b30efbfa6a5ee0faf6ca385f6062",
+          "subject": "CAMEL-24150: Fix LRA registerStep - use ifPresent instead of map for sagaURIs"
+        },
+        {
+          "commit": "7c5aa51aeb94a0545d49767691e46e47f66127eb",
+          "subject": "CVE-2026-50734: Bump ActiveMQ Classic to fix pre-auth OpenWire DoS"
+        },
+        {
+          "commit": "cae697a12d7a58296fb22bdb86e67612bcad6e59",
+          "subject": "Bump Netty from 4.1.135.Final to 4.1.136.Final and 4.2.10.Final to 4.2.16.Final"
+        },
+        {
+          "commit": "31ae1d484d58b759e624c5dcc0d96677ca7ec320",
+          "subject": "Auto-detect kamelets version from classpath instead of compile-time default"
+        },
+        {
+          "commit": "a280ecc750ddf01bc3a8826fc2a48126513c3b9a",
+          "subject": "Fix SpanInjection test failure on surefire reruns"
+        },
+        {
+          "commit": "fa6b6373937ef24eabda807966499a601cd35135",
+          "subject": "CAMEL-23442: Fix vertx-http query string encoding for strict HTTP parsers"
+        },
+        {
+          "commit": "57981f80a842d5b4e9217d40df2ae18acf0eb1ff",
+          "subject": "CSB-9406: Add camel.route.id attribute to camel-telemetry spans"
+        },
+        {
+          "commit": "ba0012258948f10330b60bb8b2cb00c170ae83a8",
+          "subject": "camel-jbang: Fix Jolokia command when running from camel-launcher nested JAR"
+        },
+        {
+          "commit": "bfdf243f8f6aade6f057aa870e23399415183767",
+          "subject": "CSB-7587 - Fix SftpCertUserAuthIT: add missing rsa_cert signature factory to embedded SSHD server"
+        },
+        {
+          "commit": "8e64acf87d0e101ac9341269eaef36dd57efdd40",
+          "subject": "Upgrade plexus-utils to 4.0.3"
+        },
+        {
+          "commit": "dfa54ddb7b594bad921db0809f2167179df401e4",
+          "subject": "Bump logback-version from 1.5.34 to 1.5.38"
+        },
+        {
+          "commit": "00736a5c61933d281089fdd2fb503ea8769cbc00",
+          "subject": "Bump jetty-version from 12.1.6 to 12.1.11"
+        },
+        {
+          "commit": "463024467a47511a799f8e271269c7f559468efd",
+          "subject": "Vertx version override"
+        },
+        {
+          "commit": "5f234c51f36fb67191648d9f32dbfc6673ecef11",
+          "subject": "CSB-9356: skip sources jar"
+        },
+        {
+          "commit": "c4120feea3c2065b2af070e1e15ee984422d0b36",
+          "subject": "Restore SNAPSHOT version in productized camel-fhir JSON resources"
+        },
+        {
+          "commit": "846c6e5cf0888c075649816ecd83f74146521340",
+          "subject": "Add netty-42-version property for Netty 4.2.x artifact management"
+        },
+        {
+          "commit": "8d20a3b486a05fa21b54ca19af96a8c614871634",
+          "subject": "Fix SNAPSHOT versions in non-productized component JSON resources"
+        },
+        {
+          "commit": "e25383501a7420e812ef9f3a3437051139213468",
+          "subject": "Add jolokia-agent-jvm at compile scope for classpath availability"
+        },
+        {
+          "commit": "e48e825b2fdf1dc5b3e03a7d08ac449f7635fa52",
+          "subject": "Override vertx version in camel-kubernetes"
+        },
+        {
+          "commit": "1a3088661916ddfd3f1ebe65229996e855363310",
+          "subject": "Add an override to use neethi 3.2.2"
+        },
+        {
+          "commit": "934b3a20398aafc879a53d2fac2edc54b231a6bd",
+          "subject": "Use azure-core-http-netty 1.16.5"
+        },
+        {
+          "commit": "dc2412c756014aa53eeb93dd7bd9233a52aa03ac",
+          "subject": "Upgrade infinispan to 16.0.13"
+        },
+        {
+          "commit": "cbdc88101533cde70de455758fc65acc7b116cf3",
+          "subject": "Use productized versions, compare with versions in camel-4.18.1-branch"
+        },
+        {
+          "commit": "3a88a2330948a24c02064da253bf800d1ae8ee24",
+          "subject": "Add 1.7.3 threetenbp version"
+        },
+        {
+          "commit": "4902bef39aae0eb15d07bc3a7cd5a87069fd7676",
+          "subject": "Dockerfile generation with JBang spring-boot export"
+        },
+        {
+          "commit": "c1910bd85dc1f5dfa87d81ed43ae7672d52ed148",
+          "subject": "fix up broken camel-cxf-spring-soap"
+        },
+        {
+          "commit": "da6c64a8caca17240f6b3f2004576f2c12c37858",
+          "subject": "Add vertx-community-version to deal with vertx-auth-jwt not being productized"
+        },
+        {
+          "commit": "b5e55ca9b350129dab85e5c6a7a2c400470c44ee",
+          "subject": "Add generated build.metadata file to list of mycila license exclusions (#2381)"
+        },
+        {
+          "commit": "d002f0865e75f7f1d9ae194dd76bec80971f86d7",
+          "subject": "Remove dependabot.yml and add a CODEOWNERS file to notify @jboss-fuse/camel-reviewers of prod branch PRs"
+        },
+        {
+          "commit": "0caf00828abf8336d4b77d7cf669e477f34e3f9d",
+          "subject": "Add prod maven plugin"
+        },
+        {
+          "commit": "05cae1d18cf4a0581fd3e027a6cf94b596aa4406",
+          "subject": "Remove .gitmodules"
+        },
+        {
+          "commit": "dabed93fdfd64a1a7a1182fd2b4fa2dd87e6e2d3",
+          "subject": "Add camel-community.version to sync-properties-maven-plugin"
+        }
+      ]
+    },
+    "camel-spring-boot": {
+      "previous_upstream": "camel-spring-boot-4.18.4",
+      "previous_midstream": "683489058b56cf09c3f00eb375427c8faad246c4",
+      "target_upstream": "camel-spring-boot-4.18.5",
+      "commit_count": 36,
+      "audited_commits": [
+        {
+          "commit": "683489058b56cf09c3f00eb375427c8faad246c4",
+          "subject": "camel-cxf-soap-starter: fixes test config"
+        },
+        {
+          "commit": "331f49e8856dd8c00d9d227d7dfcf88388a389fc",
+          "subject": "test: fix CxfPayloadProviderRouterTest headers"
+        },
+        {
+          "commit": "594596df289f983ec14fd4b5587a89e6067542ac",
+          "subject": "fix(cics): align generator plugin with 4.18.4"
+        },
+        {
+          "commit": "d33a901605a95bb08d2e080ea66795d146f7ca2c",
+          "subject": "Override versions of micrometer and micrometer-tracing"
+        },
+        {
+          "commit": "11c01bbac9dfa53a89effddf8b2f65e3c498b3e1",
+          "subject": "Override httpclient5 version"
+        },
+        {
+          "commit": "c7ea69c8e824aa10ea96b8eefdaa3643c37572b1",
+          "subject": "Upgrade zstd-jni to 1.5.7-16"
+        },
+        {
+          "commit": "76e71ea6ef2eb4b71d69f76a71afd8584b604c51",
+          "subject": "Override vertx version"
+        },
+        {
+          "commit": "5d5c69b8218c447e833df93bfbe116777f8dee33",
+          "subject": "Override version of neethi"
+        },
+        {
+          "commit": "84bd2c9ed7b14c55bc298662076c78c16c10ed0d",
+          "subject": "Fix 4.18.4 HTTP Core and Tomcat alignment"
+        },
+        {
+          "commit": "1f767df0620df6cf2256b7354ab6a66b15f75a5e",
+          "subject": "CSB-9906: Restore Netty HTTP/3 compatibility"
+        },
+        {
+          "commit": "0cded8d62dc3f686d95e4180b9a0110ff2ada5be",
+          "subject": "fix gh2 catalog"
+        },
+        {
+          "commit": "dec560818cacae59b14627d50a2eb147c25f1bc1",
+          "subject": "update omp"
+        },
+        {
+          "commit": "737230fd916f9b87f18b72090793ef726eb408b1",
+          "subject": "Fix catalog community component versions"
+        },
+        {
+          "commit": "f7cbb8b9eed19ace099dbb6112c0bf1da88015ff",
+          "subject": "use fhir core version"
+        },
+        {
+          "commit": "321530a54218dad11524223e48e3e115be2af4b1",
+          "subject": "Restore SAP and CICS starters to 4.18.4 reactor"
+        },
+        {
+          "commit": "cb668fc7f0e89a024e5bc0d904fdc91ca73adb99",
+          "subject": "Finalize product configuration and 4.18.4 alignment"
+        },
+        {
+          "commit": "5365436487a1bf1abe58d869ac2d83187b30da1b",
+          "subject": "Restore downstream product tooling and SAP/CICS modules"
+        },
+        {
+          "commit": "354ff6b5c6f9c211da1fcd4033e7ad522bd9c36c",
+          "subject": "archetype: create mvnw as post script"
+        },
+        {
+          "commit": "a5aacd928c41ed28bccd469f0afe12653060de66",
+          "subject": "BomGenerator ternary changes needed for supported/unsupported components within the camel-spring-boot-bom"
+        },
+        {
+          "commit": "6bc052fa2ae25129758cf12b5f1688f978f0c199",
+          "subject": "Add productizedArtifacts reader"
+        },
+        {
+          "commit": "8d9a69f0ae92e67087952df180a31fc051134f64",
+          "subject": "Dockerfile templating for CSB"
+        },
+        {
+          "commit": "ecd51b9a922ca0f103296cdb6c6eb26701189481",
+          "subject": "archetype: restore undertow"
+        },
+        {
+          "commit": "4bed20585bca624d1374badd8e7e6c69501e378f",
+          "subject": "Build is failing missing camel-yaml-io-starter - need community version (#534)"
+        },
+        {
+          "commit": "1f80f7ea1afd92572fa0131084f4996d523c7f52",
+          "subject": "Archetype: adds MicroShift profile"
+        },
+        {
+          "commit": "c93785e582e8bc5266f3c5b2c4e200ac71cee70e",
+          "subject": "Enable sap and cics modules"
+        },
+        {
+          "commit": "22604af7aa04ffcd765ad72c45b10ce5b6cf195e",
+          "subject": "Use community jetty-starter with cxf-rest-starter"
+        },
+        {
+          "commit": "7de6a632dd8bd071d04e1faf0a54d202ed6506b9",
+          "subject": "Archetype changes for product branch (#422) (#495)"
+        },
+        {
+          "commit": "0abf501b6e0523b46d7455f4d31ffc9bd9b34c84",
+          "subject": "Use camel-community-version for camel-jetty"
+        },
+        {
+          "commit": "2adae7faebdd2a55021d6314025152df03d94a3c",
+          "subject": "Tooling changes for product (add product artifacts, bom changes, etc)"
+        },
+        {
+          "commit": "b2c8ad289e6c11d8bc06c7600c506051905364e3",
+          "subject": "Add tooling modules to tooling/pom.xml"
+        },
+        {
+          "commit": "26b22dd5c3aef32d965d39bb9767d14bb8c7d677",
+          "subject": "Add tests for camel-cxf-soap-starter and camel-cxf-rest-starter"
+        },
+        {
+          "commit": "66d356d896e1c0a219cc332890281e413f97cf93",
+          "subject": "Use community camel version of camel-mina"
+        },
+        {
+          "commit": "770496236bd66ae7467fd5dedc25b72905969b14",
+          "subject": "Disables failing tests (#427)"
+        },
+        {
+          "commit": "911c75651fd6b337ee88a3fb333266c91dfa82b2",
+          "subject": "Change versions to 4.18.4-SNAPSHOT"
+        },
+        {
+          "commit": "c7000636ccbc222246723000eec366ab7bf7cbfd",
+          "subject": "CSB-1272: Platform template for jbang (#426)"
+        },
+        {
+          "commit": "1685bc5b5722783e193a781a38bd9859deebed9c",
+          "subject": "Add Jenkinsfile.redhat (#423)"
+        }
+      ]
+    },
+    "fuse-components": {
+      "previous_midstream_ref": "origin/camel-4.18.4-branch",
+      "previous_commit": "938d8b3e29dca95c1a0e7770fe89631537752cef",
+      "previous_history_is_ancestor": true
+    },
+    "narayana-spring-boot": {
+      "previous_midstream_ref": "origin/3.5.0-camel-4.18.4-branch",
+      "previous_commit": "ec604e11d2700ff0e35aeedd47ffc2249ee2f394",
+      "previous_history_is_ancestor": true
+    },
+    "camel-launcher": {
+      "previous_midstream_ref": "origin/camel-4.18.4-branch",
+      "previous_commit": "76149266b5fbd38f36519b34cfb951171f81686a",
+      "previous_history_is_ancestor": true
+    },
+    "camel-upgrade-recipes": {
+      "previous_midstream_ref": "origin/camel-4.18.4-branch",
+      "previous_commit": "e787c0412bb349d3b50d2b57461589ead628359d",
+      "previous_history_is_ancestor": true
+    },
+    "camel-spring-boot-examples": {
+      "previous_midstream_ref": "origin/camel-spring-boot-examples-4.18.4-branch",
+      "previous_commit": "9f67514f87893568a2844ac455f5c80f965b4846",
+      "previous_history_is_ancestor": true
+    },
+    "sap-quickstarts": {
+      "previous_midstream_ref": "origin/camel-4.18.4-branch",
+      "previous_commit": "ed54f6a2353d42c562c5e7f92c0cb168517a61f4",
+      "previous_history_is_ancestor": true
+    },
+    "jbang-catalog": {
+      "previous_midstream_ref": "origin/4.18.x",
+      "previous_commit": "c642e4442b32526ee4682c2fbba87ca160c0819e",
+      "previous_history_is_ancestor": true
+    },
+    "eclipse-jkube": {
+      "previous_midstream_ref": "origin/1.19.0-camel-4.18.4",
+      "previous_commit": "b2e5df318ce709dcb2d3a4f1694d0360f1226b52",
+      "previous_history_is_ancestor": true
+    },
+    "camel-kamelets": {
+      "previous_midstream_ref": "origin/camel-kamelets-4.18.4-branch",
+      "previous_commit": "3e3fe16b7e3104ef8489a104de576586eb5580d0",
+      "previous_history_is_ancestor": true
+    }
+  },
+  "restored": [
+    "Camel launcher shell and Windows scripts skip source JARs",
+    "LRA container recovery timing for downstream regression support",
+    "JBang shorthand dependency documentation",
+    "CSB archetype README.adoc",
+    "CSB SOAP simple-jaas.conf",
+    "CSB community catalog starter coordinates, including github2, etcd3, keycloak and Solr aliases",
+    "CSB maintenance templates (preserved outside the release reactor)"
+  ],
+  "reviewed_remaining_differences": [
+    "MLLP logging helpers replaced by newer upstream implementation; both downstream pipelining fixes remain",
+    "CXF runtime moved to locally built 4.1.9-rhbac-SNAPSHOT; codegen plugin retained separately at 4.1.7",
+    "SSHD upstream 2.20.0 supersedes downstream 2.19.0",
+    "Release timestamps and SCM metadata aligned with target release",
+    "JKube updated product pin 1.19.0.redhat-00087 supersedes previous 1.18.1.redhat-00007"
+  ],
+  "packaged_checks": {
+    "csb_productized_starter_descriptors": 261,
+    "csb_community_starter_descriptors": 389,
+    "invalid_starter_versions": 0,
+    "archetype_README_present": true,
+    "soap_JAAS_resource_present": true
+  },
+  "remaining_missing_applicable_backports": 0,
+  "publication": "Local branches only; no remote changes",
+  "cxf": {
+    "previous_branch": "4.1.8-branch",
+    "target_branch": "4.1.9-branch",
+    "previous_commits_compared_by_content": 49,
+    "missing_retained_source_changes": 0,
+    "netty": "4.1.138.Final",
+    "spring_boot": "3.5.16",
+    "jackson": "2.22.3",
+    "downstream_transport_policy": "Retained"
+  }
+}

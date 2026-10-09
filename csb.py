@@ -210,6 +210,8 @@ if "endafterpost" in endpoint:
     sys.exit(0)
 
 
+run_command([sys.executable, "../align-csb-catalog.py", ".", vers], "Align catalog community and product versions")
+
 print_info("Building with Maven (this may take a while...)")
 run_command([
     "mvn",
@@ -239,6 +241,13 @@ run_command([
 
 run_command(["git", "commit", "-a", "-m", "Build and refresh tooling"],
             "Committing final build results")
+
+# The reactor installs these POMs before the generator later rewrites them.
+run_command([
+    "mvn", "-DskipTests", "-pl",
+    "tooling/camel-spring-boot-bom,tooling/camel-spring-boot-dependencies,tooling/redhat-camel-spring-boot-bom-generator",
+    "-am", "install"
+], "Install final generated BOMs before dependent projects", env=os.environ)
 
 console.print("\n")
 
