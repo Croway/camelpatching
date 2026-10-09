@@ -1,12 +1,37 @@
-From 18e27ba41bb1df22bf2ae220b4af4265fbcab64c Mon Sep 17 00:00:00 2001
-From: Freeman Fang <freeman.fang@gmail.com>
-Date: Tue, 27 Aug 2024 10:19:48 -0400
-Subject: [PATCH] Add tests for camel-cxf-soap-starter and
- camel-cxf-rest-starter
+From 0375dc9e18ec1858e6d4858769b1af937c045098 Mon Sep 17 00:00:00 2001
+From: Croway <federico.mariani.1990@gmail.com>
+Date: Fri, 9 Oct 2026 15:10:41 +0200
+Subject: [PATCH] Restore downstream product configuration and applicable fixes
+ for 4.18.5
 
-Signed-off-by: Tom Cunningham <tcunning@redhat.com>
 ---
- .../camel-cxf-rest-starter/pom.xml            | 121 +++
+ Jenkinsfile.redhat                            |  77 ++
+ .../camel-archetype-spring-boot/pom.xml       |  29 +
+ .../META-INF/maven/archetype-metadata.xml     |  11 +-
+ .../META-INF/archetype-post-generate.groovy   |  25 +
+ .../resources/archetype-resources/pom.xml     | 132 ++-
+ .../resources/archetype-resources/readme.adoc |  36 -
+ .../projects/build-it/archetype.properties    |   7 -
+ .../deploy-on-microshift/archetype.properties |  20 +
+ .../projects/deploy-on-microshift/goal.txt    |   1 +
+ .../deploy-on-ocp/archetype.properties        |  20 +
+ .../resources/projects/deploy-on-ocp/goal.txt |   1 +
+ .../projects/run-it/archetype.properties      |   9 +-
+ archetypes/pom.xml                            |   2 +-
+ .../docker/templates/Dockerfile17.tmpl        | 109 ++
+ .../docker/templates/Dockerfile21.tmpl        | 109 ++
+ .../docker/templates/readme.md.tmpl           |  31 +
+ .../catalog/camel-jbang/spring-boot-pom.tmpl  | 134 +++
+ .../camel-aws2-cw-starter/pom.xml             |   2 +-
+ .../camel-aws2-ddb-starter/pom.xml            |   2 +-
+ .../aws2/ddbstream/Ddb2StreamTest.java        |  14 +-
+ .../camel-aws2-kinesis-starter/pom.xml        |   2 +-
+ .../aws2/kinesis/KinesisComponentTest.java    |  12 +-
+ .../camel-aws2-s3-starter/pom.xml             |   2 +-
+ .../camel-aws2-sns-starter/pom.xml            |   2 +-
+ .../camel-aws2-sqs-starter/pom.xml            |   2 +-
+ .../camel-cassandraql-starter/pom.xml         |   2 +-
+ .../camel-cxf-rest-starter/pom.xml            | 122 +++
  .../CxfRsProducerClientFactoryBeanTest.java   | 126 +++
  .../cxf/jaxrs/testbean/CustomException.java   |  27 +
  .../cxf/jaxrs/testbean/Customer.java          |  75 ++
@@ -77,7 +102,7 @@ Signed-off-by: Tom Cunningham <tcunning@redhat.com>
  .../CxfGreeterPayLoadRouterTest.java          | 115 ++
  ...xfGreeterPayLoadWithFeatureRouterTest.java | 115 ++
  .../CxfGreeterWSDLOnlyRouterTest.java         | 113 ++
- .../CxfPayloadProviderRouterTest.java         | 186 ++++
+ .../CxfPayloadProviderRouterTest.java         | 188 ++++
  .../jms/CxfEndpointJMSConsumerTest.java       | 129 +++
  .../mtom/CxfJavaMtomProducerPayloadTest.java  | 104 ++
  .../CxfMtomConsumerMutipleParameterTest.java  | 152 +++
@@ -109,8 +134,8 @@ Signed-off-by: Tom Cunningham <tcunning@redhat.com>
  .../undertowhandler/AccessLogHandlerTest.java | 188 ++++
  .../DisallowedMethodsHandlerTest.java         | 169 +++
  .../RequestLimitingHandlerTest.java           | 191 ++++
- .../wsa/WSAddressingPAYLOADTest.java          | 192 ++++
- .../soap/springboot/wsa/WSAddressingTest.java | 189 ++++
+ .../wsa/WSAddressingPAYLOADTest.java          | 194 ++++
+ .../soap/springboot/wsa/WSAddressingTest.java | 191 ++++
  .../wsdl/AbstractCxfWsdlFirstTest.java        | 169 +++
  .../soap/springboot/wsdl/CXFWsdlOnlyTest.java | 234 +++++
  .../wsdl/CxfPayloadWsdlWithoutSEITest.java    | 168 +++
@@ -127,8 +152,37 @@ Signed-off-by: Tom Cunningham <tcunning@redhat.com>
  .../test/resources/routes/MultiPartTest.xml   |  53 +
  .../test/resources/routes/multipartRoute.xml  |  27 +
  .../test/resources/routes/soap-security.xml   |  49 +
- .../src/test/resources/simple-jaas.conf       |  19 +
- 122 files changed, 19758 insertions(+)
+ components-starter/camel-fhir-starter/pom.xml |   2 +-
+ components-starter/camel-ftp-starter/pom.xml  |  15 +-
+ .../springboot/sftp/SftpEmbeddedService.java  |   2 -
+ .../sftp/SftpKeyExchangeProtocolsTest.java    |   4 +-
+ .../SftpSimpleProduceThroughProxyTest.java    |   1 -
+ .../camel-hashicorp-vault-starter/pom.xml     |   2 +-
+ components-starter/camel-hl7-starter/pom.xml  |   2 +-
+ .../camel-infinispan-starter/pom.xml          |   2 +-
+ .../camel-kafka-starter/pom.xml               |   2 +-
+ .../camel-mina-sftp-starter/pom.xml           |   2 +-
+ .../camel-mongodb-starter/pom.xml             |   4 +-
+ .../camel-slack-starter/pom.xml               |   2 +-
+ core/camel-spring-boot-xml/pom.xml            |   2 +-
+ .../pom.xml                                   |   6 +
+ .../maven/AbstractSpringBootGenerator.java    |  15 +-
+ .../maven/BomDependenciesGeneratorMojo.java   |  42 +-
+ .../springboot/maven/BomGeneratorMojo.java    | 208 +++-
+ .../RequiredProductizedArtifactsReader.java   |  58 ++
+ tooling/pom.xml                               |   2 +
+ 166 files changed, 20774 insertions(+), 138 deletions(-)
+ create mode 100644 Jenkinsfile.redhat
+ create mode 100644 archetypes/camel-archetype-spring-boot/src/main/resources/META-INF/archetype-post-generate.groovy
+ delete mode 100644 archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/readme.adoc
+ create mode 100644 archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/archetype.properties
+ create mode 100644 archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/goal.txt
+ create mode 100644 archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/archetype.properties
+ create mode 100644 archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/goal.txt
+ create mode 100644 catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile17.tmpl
+ create mode 100644 catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile21.tmpl
+ create mode 100644 catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/readme.md.tmpl
+ create mode 100644 catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/spring-boot-pom.tmpl
  create mode 100644 components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/jaxrs/CxfRsProducerClientFactoryBeanTest.java
  create mode 100644 components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/jaxrs/testbean/CustomException.java
  create mode 100644 components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/jaxrs/testbean/Customer.java
@@ -248,13 +302,1104 @@ Signed-off-by: Tom Cunningham <tcunning@redhat.com>
  create mode 100644 components-starter/camel-cxf-soap-starter/src/test/resources/routes/MultiPartTest.xml
  create mode 100644 components-starter/camel-cxf-soap-starter/src/test/resources/routes/multipartRoute.xml
  create mode 100644 components-starter/camel-cxf-soap-starter/src/test/resources/routes/soap-security.xml
- create mode 100644 components-starter/camel-cxf-soap-starter/src/test/resources/simple-jaas.conf
+ create mode 100644 tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/RequiredProductizedArtifactsReader.java
 
+diff --git a/Jenkinsfile.redhat b/Jenkinsfile.redhat
+new file mode 100644
+index 00000000000..a5ad9d8b483
+--- /dev/null
++++ b/Jenkinsfile.redhat
+@@ -0,0 +1,77 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++def MAVEN_PARAMS = '-B -e -ntp -s $MAVEN_SETTINGS -Parchetypes-skip-tests -Djava.net.preferIPv4Stack=true -Dsurefire.rerunFailingTestsCount=5 -Dfailsafe.rerunFailingTestsCount=5'
++
++pipeline {
++
++    agent {
++        label "rhel||pipeline||pipeline-large"
++    }
++
++    tools {
++        jdk 'java-17'
++    }
++
++    environment {
++        MAVEN_OPTS = '-Xmx3g'
++    }
++
++    options {
++        buildDiscarder(
++            logRotator(artifactNumToKeepStr: '5', numToKeepStr: '10')
++        )
++    }
++
++    parameters {
++        booleanParam(name: 'CLEAN', defaultValue: true, description: 'Perform the build in clean workspace')
++    }
++
++    stages {
++
++        stage('Clean workspace') {
++             when {
++                 expression { params.CLEAN }
++             }
++             steps {
++                 sh 'git clean -fdx'
++           }
++        }
++
++        stage('Build') {
++            steps {
++                configFileProvider([configFile(fileId: 'fuse-maven-settings', variable: 'MAVEN_SETTINGS')]) {
++                    script {
++                        spring_boot_itests_result = sh script: "./mvnw $MAVEN_PARAMS -Dmaven.test.failure.ignore=true clean install", returnStatus: true
++                    }
++                }
++            }
++            post {
++                always {
++                    junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
++                }
++            }
++        }
++    }
++
++    post {
++        always {
++            script {
++                currentBuild.result = spring_boot_itests_result == 0 ? 'SUCCESS' : 'FAILURE'
++            }
++        }
++    }
++}
+diff --git a/archetypes/camel-archetype-spring-boot/pom.xml b/archetypes/camel-archetype-spring-boot/pom.xml
+index 4a3cb4013e9..bd370c0055a 100644
+--- a/archetypes/camel-archetype-spring-boot/pom.xml
++++ b/archetypes/camel-archetype-spring-boot/pom.xml
+@@ -35,6 +35,8 @@
+ 
+     <properties>
+          <archetype.test.settingsFile>src/test/resources/settings.xml</archetype.test.settingsFile> <!-- Needed to download camel-spring-boot snapshots -->
++         <skip.ocp.tests>true</skip.ocp.tests>
++         <skip.microshift.tests>true</skip.microshift.tests>
+     </properties>
+ 
+     <build>
+@@ -71,4 +73,31 @@
+         </testResources>
+     </build>
+ 
++    <profiles>
++        <profile>
++            <id>openshift</id>
++            <activation>
++                <property>
++                    <name>archetype-cluster</name>
++                    <value>openshift</value>
++                </property>
++            </activation>
++            <properties>
++                <skip.ocp.tests>false</skip.ocp.tests>
++            </properties>
++        </profile>
++        <profile>
++            <id>microshift</id>
++            <activation>
++                <property>
++                    <name>archetype-cluster</name>
++                    <value>microshift</value>
++                </property>
++            </activation>
++            <properties>
++                <skip.microshift.tests>false</skip.microshift.tests>
++            </properties>
++        </profile>
++    </profiles>
++
+ </project>
+diff --git a/archetypes/camel-archetype-spring-boot/src/main/resources-filtered/META-INF/maven/archetype-metadata.xml b/archetypes/camel-archetype-spring-boot/src/main/resources-filtered/META-INF/maven/archetype-metadata.xml
+index 00e1831293e..6e13a43ce0f 100644
+--- a/archetypes/camel-archetype-spring-boot/src/main/resources-filtered/META-INF/maven/archetype-metadata.xml
++++ b/archetypes/camel-archetype-spring-boot/src/main/resources-filtered/META-INF/maven/archetype-metadata.xml
+@@ -21,7 +21,7 @@
+     xmlns="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.0.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <requiredProperties>
+-    <requiredProperty key="camel-version">
++    <requiredProperty key="camel-spring-boot-version">
+       <defaultValue>${project.version}</defaultValue>
+     </requiredProperty>
+     <requiredProperty key="spring-boot-version">
+@@ -30,6 +30,12 @@
+     <requiredProperty key="maven-compiler-plugin-version">
+       <defaultValue>${maven-compiler-plugin-version}</defaultValue>
+     </requiredProperty>
++    <requiredProperty key="openshift-maven-plugin-version">
++      <defaultValue>${openshift-maven-plugin-version}</defaultValue>
++    </requiredProperty>
++    <requiredProperty key="maven-version">
++      <defaultValue>${maven-version}</defaultValue>
++    </requiredProperty>
+   </requiredProperties>
+   <fileSets>
+     <fileSet filtered="true" packaged="true" encoding="UTF-8">
+@@ -57,9 +63,8 @@
+       </includes>
+     </fileSet>
+     <fileSet filtered="true" encoding="UTF-8">
+-      <directory>.</directory>
+       <includes>
+-        <include>readme.adoc</include>
++        <include>README.adoc</include>
+       </includes>
+     </fileSet>
+   </fileSets>
+diff --git a/archetypes/camel-archetype-spring-boot/src/main/resources/META-INF/archetype-post-generate.groovy b/archetypes/camel-archetype-spring-boot/src/main/resources/META-INF/archetype-post-generate.groovy
+new file mode 100644
+index 00000000000..5b9e51d3b19
+--- /dev/null
++++ b/archetypes/camel-archetype-spring-boot/src/main/resources/META-INF/archetype-post-generate.groovy
+@@ -0,0 +1,25 @@
++import java.nio.file.Path
++import java.nio.file.Paths
++import org.slf4j.LoggerFactory
++
++def log = LoggerFactory.getLogger("archetype-post-generate")
++
++Path projectPath = Paths.get(request.outputDirectory, request.artifactId)
++ProcessBuilder processBuilder = new ProcessBuilder()
++
++processBuilder.command("mvn", "wrapper:wrapper", "-Dmaven=" + request.properties["maven-version"])
++processBuilder.directory(projectPath.toFile())
++processBuilder.inheritIO()
++
++try {
++    Process process = processBuilder.start()
++    int exitCode = process.waitFor()
++    
++    if (exitCode == 0) {
++        log.info("Maven wrapper generated successfully")
++    } else {
++        log.warn("Failed to generate Maven wrapper. You can run 'mvn wrapper:wrapper' manually after resolving project dependencies.")
++    }
++} catch (Exception e) {
++    log.warn("Could not generate Maven wrapper: ${e.message}")
++}
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/pom.xml b/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/pom.xml
+index 78af2704623..a8a624a3462 100644
+--- a/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/pom.xml
++++ b/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/pom.xml
+@@ -30,25 +30,22 @@
+   <properties>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
++    <maven.compiler.source>17</maven.compiler.source>
++    <maven.compiler.target>17</maven.compiler.target>
++    <maven.compiler.release>17</maven.compiler.release>
+     <spring.boot-version>${spring-boot-version}</spring.boot-version>
+-    <surefire.plugin.version>3.0.0-M4</surefire.plugin.version>
++    <surefire.plugin.version>3.5.0</surefire.plugin.version>
++    <jkube.generator.from>registry.access.redhat.com/ubi9/openjdk-17:latest</jkube.generator.from>
++    <jkube.build.switchToDeployment>true</jkube.build.switchToDeployment>
+   </properties>
+ 
+   <dependencyManagement>
+     <dependencies>
+-      <!-- Camel BOM -->
++      <!-- Camel Spring Boot BOM -->
+       <dependency>
+-        <groupId>org.apache.camel.springboot</groupId>
++        <groupId>com.redhat.camel.springboot.platform</groupId>
+         <artifactId>camel-spring-boot-bom</artifactId>
+-        <version>${camel-version}</version>
+-        <type>pom</type>
+-        <scope>import</scope>
+-      </dependency>
+-      <!-- Spring Boot BOM -->
+-      <dependency>
+-        <groupId>org.springframework.boot</groupId>
+-        <artifactId>spring-boot-dependencies</artifactId>
+-        <version>${spring.boot-version}</version>
++        <version>${camel-spring-boot-version}</version>
+         <type>pom</type>
+         <scope>import</scope>
+       </dependency>
+@@ -61,6 +58,16 @@
+     <dependency>
+       <groupId>org.springframework.boot</groupId>
+       <artifactId>spring-boot-starter-web</artifactId>
++      <exclusions>
++        <exclusion>
++          <groupId>org.springframework.boot</groupId>
++          <artifactId>spring-boot-starter-tomcat</artifactId>
++        </exclusion>
++      </exclusions>
++    </dependency>
++    <dependency>
++      <groupId>org.springframework.boot</groupId>
++      <artifactId>spring-boot-starter-undertow</artifactId>
+     </dependency>
+     <dependency>
+       <groupId>org.springframework.boot</groupId>
+@@ -90,16 +97,36 @@
+     </dependency>
+   </dependencies>
+ 
++  <repositories>
++    <repository>
++      <id>redhat-ga</id>
++      <url>https://maven.repository.redhat.com/ga/</url>
++      <name>Red Hat GA repository</name>
++      <snapshots>
++          <enabled>false</enabled>
++      </snapshots>
++      <releases>
++          <enabled>true</enabled>
++      </releases>
++    </repository>
++  </repositories>
++  <pluginRepositories>
++    <pluginRepository>
++      <id>redhat-ga</id>
++      <url>https://maven.repository.redhat.com/ga/</url>
++      <name>Red Hat GA repository</name>
++      <snapshots>
++          <enabled>false</enabled>
++      </snapshots>
++      <releases>
++          <enabled>true</enabled>
++      </releases>
++    </pluginRepository>
++  </pluginRepositories>
++
++
+   <build>
+     <plugins>
+-      <plugin>
+-        <groupId>org.apache.maven.plugins</groupId>
+-        <artifactId>maven-compiler-plugin</artifactId>
+-        <version>${maven-compiler-plugin-version}</version>
+-        <configuration>
+-          <release>11</release>
+-        </configuration>
+-      </plugin>
+       <plugin>
+         <groupId>org.springframework.boot</groupId>
+         <artifactId>spring-boot-maven-plugin</artifactId>
+@@ -117,7 +144,72 @@
+         <artifactId>maven-surefire-plugin</artifactId>
+         <version>${surefire.plugin.version}</version>
+       </plugin>
++      <plugin>
++        <groupId>com.redhat.camel.springboot.platform</groupId>
++        <artifactId>patch-maven-plugin</artifactId>
++        <version>${camel-spring-boot-version}</version>
++        <extensions>true</extensions>
++        <configuration>
++          <skip>false</skip>
++        </configuration>
++      </plugin>
+     </plugins>
+   </build>
+ 
++  <profiles>
++    <profile>
++      <id>openshift</id>
++      <build>
++        <defaultGoal>install</defaultGoal>
++        <plugins>
++          <plugin>
++            <groupId>org.eclipse.jkube</groupId>
++            <artifactId>openshift-maven-plugin</artifactId>
++            <version>${openshift-maven-plugin-version}</version>
++            <executions>
++              <execution>
++                <goals>
++                  <goal>resource</goal>
++                  <goal>build</goal>
++                  <goal>apply</goal>
++                </goals>
++              </execution>
++            </executions>
++          </plugin>
++        </plugins>
++      </build>
++    </profile>
++    <profile>
++      <id>microshift</id>
++      <properties>
++        <jkube.build.strategy>jib</jkube.build.strategy>
++        <jkube.docker.registry>myregistry.io/myorg</jkube.docker.registry>
++        <jkube.docker.username>myregistry-user</jkube.docker.username>
++        <jkube.docker.password>myregistry-password</jkube.docker.password>
++        <!-- optional -->
++        <jkube.imagePullPolicy>Always</jkube.imagePullPolicy>
++        <jkube.docker.push.retries>3</jkube.docker.push.retries>
++      </properties>
++      <build>
++        <defaultGoal>install</defaultGoal>
++        <plugins>
++          <plugin>
++            <groupId>org.eclipse.jkube</groupId>
++            <artifactId>openshift-maven-plugin</artifactId>
++            <version>${openshift-maven-plugin-version}</version>
++            <executions>
++              <execution>
++                <goals>
++                  <goal>resource</goal>
++                  <goal>build</goal>
++                  <goal>push</goal>
++                  <goal>apply</goal>
++                </goals>
++              </execution>
++            </executions>
++          </plugin>
++        </plugins>
++      </build>
++    </profile>
++  </profiles>
+ </project>
+diff --git a/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/readme.adoc b/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/readme.adoc
+deleted file mode 100644
+index 8d63b48289d..00000000000
+--- a/archetypes/camel-archetype-spring-boot/src/main/resources/archetype-resources/readme.adoc
++++ /dev/null
+@@ -1,36 +0,0 @@
+-= Camel Example Spring Boot
+-
+-This example shows how to work with a simple Apache Camel application using Spring Boot.
+-
+-The example generates messages using timer trigger, writes them to standard output.
+-
+-== Camel routes
+-
+-The Camel route is located in the `MyCamelRouter` class. In this class the route
+-starts from a timer, that triggers every 2nd second and calls a Spring Bean `MyBean`
+-which returns a message, that is routed to a stream endpoint which writes to standard output.
+-The example contains test class demonstrating how to intercept and mock endpoints in unit tests using JUnit 5 and Camel Test Support.
+-
+-== Using Camel components
+-
+-Apache Camel provides 300+ components which you can use to integrate and route messages between many systems
+-and data formats. To use any of these Camel components, add the component as a dependency to your project.
+-
+-== How to run
+-
+-You can run this example using
+-
+-    mvn spring-boot:run
+-
+-== How to run test
+-
+-You can run unit test of this example using
+-
+-    mvn clean test
+-
+-== More information
+-
+-You can find more information about Apache Camel at the website: http://camel.apache.org/
+-
+-
+-
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/build-it/archetype.properties b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/build-it/archetype.properties
+index 092220946b0..866272e060e 100644
+--- a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/build-it/archetype.properties
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/build-it/archetype.properties
+@@ -18,10 +18,3 @@ groupId=org.apache.camel.archetypes.archetypeIT.camel-archetype-spring-boot
+ artifactId=build-it
+ version=0.0.1
+ package=org.apache.camel.archetypes.archetypeIT
+-
+-# TODO: Remove these, after https://issues.apache.org/jira/browse/ARCHETYPE-574 fixed
+-camel-version=${project.version}
+-logback-version=${logback-version}
+-maven-compiler-plugin-version=${maven-compiler-plugin-version}
+-maven-resources-plugin-version=${maven-resources-plugin-version}
+-spring-boot-version=${spring-boot-version}
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/archetype.properties b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/archetype.properties
+new file mode 100644
+index 00000000000..f7646b1212e
+--- /dev/null
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/archetype.properties
+@@ -0,0 +1,20 @@
++## ---------------------------------------------------------------------------
++## Licensed to the Apache Software Foundation (ASF) under one or more
++## contributor license agreements.  See the NOTICE file distributed with
++## this work for additional information regarding copyright ownership.
++## The ASF licenses this file to You under the Apache License, Version 2.0
++## (the "License"); you may not use this file except in compliance with
++## the License.  You may obtain a copy of the License at
++##
++##      http://www.apache.org/licenses/LICENSE-2.0
++##
++## Unless required by applicable law or agreed to in writing, software
++## distributed under the License is distributed on an "AS IS" BASIS,
++## WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++## See the License for the specific language governing permissions and
++## limitations under the License.
++## ---------------------------------------------------------------------------
++groupId=camel-archetype-spring-boot
++artifactId=deploy-on-microshift
++version=0.0.1
++package=org.apache.camel.archetypes.archetypeIT
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/goal.txt b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/goal.txt
+new file mode 100644
+index 00000000000..129a1e918a4
+--- /dev/null
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-microshift/goal.txt
+@@ -0,0 +1 @@
++install -Dmaven.test.skip=true -P microshift -Djkube.skip=${skip.microshift.tests} -Djkube.docker.registry=${jkube.docker.registry} -Djkube.docker.username=${jkube.docker.username} -Djkube.docker.password=${jkube.docker.password}
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/archetype.properties b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/archetype.properties
+new file mode 100644
+index 00000000000..a160928f19f
+--- /dev/null
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/archetype.properties
+@@ -0,0 +1,20 @@
++## ---------------------------------------------------------------------------
++## Licensed to the Apache Software Foundation (ASF) under one or more
++## contributor license agreements.  See the NOTICE file distributed with
++## this work for additional information regarding copyright ownership.
++## The ASF licenses this file to You under the Apache License, Version 2.0
++## (the "License"); you may not use this file except in compliance with
++## the License.  You may obtain a copy of the License at
++##
++##      http://www.apache.org/licenses/LICENSE-2.0
++##
++## Unless required by applicable law or agreed to in writing, software
++## distributed under the License is distributed on an "AS IS" BASIS,
++## WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++## See the License for the specific language governing permissions and
++## limitations under the License.
++## ---------------------------------------------------------------------------
++groupId=camel-archetype-spring-boot
++artifactId=deploy-on-ocp
++version=0.0.1
++package=org.apache.camel.archetypes.archetypeIT
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/goal.txt b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/goal.txt
+new file mode 100644
+index 00000000000..f10c9efc1fa
+--- /dev/null
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/deploy-on-ocp/goal.txt
+@@ -0,0 +1 @@
++install -Dmaven.test.skip=true -P openshift -Djkube.skip=${skip.ocp.tests}
+\ No newline at end of file
+diff --git a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/run-it/archetype.properties b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/run-it/archetype.properties
+index 29a04ed6d2e..72558189129 100644
+--- a/archetypes/camel-archetype-spring-boot/src/test/resources/projects/run-it/archetype.properties
++++ b/archetypes/camel-archetype-spring-boot/src/test/resources/projects/run-it/archetype.properties
+@@ -17,11 +17,4 @@
+ groupId=org.apache.camel.archetypes.archetypeIT.camel-archetype-spring-boot
+ artifactId=run-it
+ version=0.0.1
+-package=org.apache.camel.archetypes.archetypeIT
+-
+-# TODO: Remove these, after https://issues.apache.org/jira/browse/ARCHETYPE-574 fixed
+-camel-version=${project.version}
+-logback-version=${logback-version}
+-maven-compiler-plugin-version=${maven-compiler-plugin-version}
+-maven-resources-plugin-version=${maven-resources-plugin-version}
+-spring-boot-version=${spring-boot-version}
+\ No newline at end of file
++package=org.apache.camel.archetypes.archetypeIT
+\ No newline at end of file
+diff --git a/archetypes/pom.xml b/archetypes/pom.xml
+index 0c6fd528938..920b4faadfa 100644
+--- a/archetypes/pom.xml
++++ b/archetypes/pom.xml
+@@ -41,7 +41,7 @@
+         <profile>
+             <id>archetypes-skip-tests</id>
+             <activation>
+-                <property><name>skipTests</name></property>
++                <activeByDefault>true</activeByDefault>
+             </activation>
+             <properties>
+                 <archetype.test.skip>true</archetype.test.skip>
+diff --git a/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile17.tmpl b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile17.tmpl
+new file mode 100644
+index 00000000000..bd2d2c40e5a
+--- /dev/null
++++ b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile17.tmpl
+@@ -0,0 +1,109 @@
++#
++# Licensed to the Apache Software Foundation (ASF) under one or more
++# contributor license agreements.  See the NOTICE file distributed with
++# this work for additional information regarding copyright ownership.
++# The ASF licenses this file to You under the Apache License, Version 2.0
++# (the "License"); you may not use this file except in compliance with
++# the License.  You may obtain a copy of the License at
++#
++#      http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++####
++# This Dockerfile is used in order to build a container that runs the Spring Boot application
++#
++# Before building the container image run:
++#
++# ./mvnw package
++#
++# Then, build the image with:
++#
++# docker build -f src/main/docker/Dockerfile -t jboss-fuse/code-with-camel-spring-boot .
++#
++# Then run the container using:
++#
++# docker run -i --rm -p 8080:8080 jboss-fuse/code-with-camel-spring-boot
++#
++# If you want to include the debug port into your docker image
++# you will have to expose the debug port (default 5005 being the default) like this :  EXPOSE 8080 5005.
++# Additionally you will have to set -e JAVA_DEBUG=true and -e JAVA_DEBUG_PORT=*:5005
++# when running the container
++#
++# Then run the container using :
++#
++# docker run -i --rm -p 8080:8080 jboss-fuse/code-with-camel-spring-boot
++#
++# This image uses the `run-java.sh` script to run the application.
++# This scripts computes the command line to execute your Java application, and
++# includes memory/GC tuning.
++# You can configure the behavior using the following environment properties:
++# - JAVA_OPTS: JVM options passed to the `java` command (example: "-verbose:class")
++# - JAVA_OPTS_APPEND: User specified Java options to be appended to generated options
++#   in JAVA_OPTS (example: "-Dsome.property=foo")
++# - JAVA_MAX_MEM_RATIO: Is used when no `-Xmx` option is given in JAVA_OPTS. This is
++#   used to calculate a default maximal heap memory based on a containers restriction.
++#   If used in a container without any memory constraints for the container then this
++#   option has no effect. If there is a memory constraint then `-Xmx` is set to a ratio
++#   of the container available memory as set here. The default is `50` which means 50%
++#   of the available memory is used as an upper boundary. You can skip this mechanism by
++#   setting this value to `0` in which case no `-Xmx` option is added.
++# - JAVA_INITIAL_MEM_RATIO: Is used when no `-Xms` option is given in JAVA_OPTS. This
++#   is used to calculate a default initial heap memory based on the maximum heap memory.
++#   If used in a container without any memory constraints for the container then this
++#   option has no effect. If there is a memory constraint then `-Xms` is set to a ratio
++#   of the `-Xmx` memory as set here. The default is `25` which means 25% of the `-Xmx`
++#   is used as the initial heap size. You can skip this mechanism by setting this value
++#   to `0` in which case no `-Xms` option is added (example: "25")
++# - JAVA_MAX_INITIAL_MEM: Is used when no `-Xms` option is given in JAVA_OPTS.
++#   This is used to calculate the maximum value of the initial heap memory. If used in
++#   a container without any memory constraints for the container then this option has
++#   no effect. If there is a memory constraint then `-Xms` is limited to the value set
++#   here. The default is 4096MB which means the calculated value of `-Xms` never will
++#   be greater than 4096MB. The value of this variable is expressed in MB (example: "4096")
++# - JAVA_DIAGNOSTICS: Set this to get some diagnostics information to standard output
++#   when things are happening. This option, if set to true, will set
++#  `-XX:+UnlockDiagnosticVMOptions`. Disabled by default (example: "true").
++# - JAVA_DEBUG: If set remote debugging will be switched on. Disabled by default (example:
++#    true").
++# - JAVA_DEBUG_PORT: Port used for remote debugging. Defaults to 5005 (example: "8787").
++# - CONTAINER_CORE_LIMIT: A calculated core limit as described in
++#   https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt. (example: "2")
++# - CONTAINER_MAX_MEMORY: Memory limit given to the container (example: "1024").
++# - GC_MIN_HEAP_FREE_RATIO: Minimum percentage of heap free after GC to avoid expansion.
++#   (example: "20")
++# - GC_MAX_HEAP_FREE_RATIO: Maximum percentage of heap free after GC to avoid shrinking.
++#   (example: "40")
++# - GC_TIME_RATIO: Specifies the ratio of the time spent outside the garbage collection.
++#   (example: "4")
++# - GC_ADAPTIVE_SIZE_POLICY_WEIGHT: The weighting given to the current GC time versus
++#   previous GC times. (example: "90")
++# - GC_METASPACE_SIZE: The initial metaspace size. (example: "20")
++# - GC_MAX_METASPACE_SIZE: The maximum metaspace size. (example: "100")
++# - GC_CONTAINER_OPTIONS: Specify Java GC to use. The value of this variable should
++#   contain the necessary JRE command-line options to specify the required GC, which
++#   will override the default of `-XX:+UseParallelGC` (example: -XX:+UseG1GC).
++# - HTTPS_PROXY: The location of the https proxy. (example: "myuser@127.0.0.1:8080")
++# - HTTP_PROXY: The location of the http proxy. (example: "myuser@127.0.0.1:8080")
++# - NO_PROXY: A comma separated lists of hosts, IP addresses or domains that can be
++#   accessed directly. (example: "foo.example.com,bar.example.com")
++#
++###
++FROM registry.access.redhat.com/ubi8/openjdk-17:1.21
++
++COPY --chown=185 target/{{ .AppJar }} /deployments/
++
++# Uncomment to expose any given port
++# EXPOSE 8080
++USER 185
++# Uncomment to provide any Java option
++# ENV JAVA_OPTS=""
++ENV JAVA_APP_JAR="/deployments/{{ .AppJar }}"
++
++ENTRYPOINT [ "/opt/jboss/container/java/run/run-java.sh" ]
++
+diff --git a/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile21.tmpl b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile21.tmpl
+new file mode 100644
+index 00000000000..76a2ffdb168
+--- /dev/null
++++ b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/Dockerfile21.tmpl
+@@ -0,0 +1,109 @@
++#
++# Licensed to the Apache Software Foundation (ASF) under one or more
++# contributor license agreements.  See the NOTICE file distributed with
++# this work for additional information regarding copyright ownership.
++# The ASF licenses this file to You under the Apache License, Version 2.0
++# (the "License"); you may not use this file except in compliance with
++# the License.  You may obtain a copy of the License at
++#
++#      http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++####
++# This Dockerfile is used in order to build a container that runs the Spring Boot application
++#
++# Before building the container image run:
++#
++# ./mvnw package
++#
++# Then, build the image with:
++#
++# docker build -f src/main/docker/Dockerfile -t jboss-fuse/code-with-camel-spring-boot .
++#
++# Then run the container using:
++#
++# docker run -i --rm -p 8080:8080 jboss-fuse/code-with-camel-spring-boot
++#
++# If you want to include the debug port into your docker image
++# you will have to expose the debug port (default 5005 being the default) like this :  EXPOSE 8080 5005.
++# Additionally you will have to set -e JAVA_DEBUG=true and -e JAVA_DEBUG_PORT=*:5005
++# when running the container
++#
++# Then run the container using :
++#
++# docker run -i --rm -p 8080:8080 jboss-fuse/code-with-camel-spring-boot
++#
++# This image uses the `run-java.sh` script to run the application.
++# This scripts computes the command line to execute your Java application, and
++# includes memory/GC tuning.
++# You can configure the behavior using the following environment properties:
++# - JAVA_OPTS: JVM options passed to the `java` command (example: "-verbose:class")
++# - JAVA_OPTS_APPEND: User specified Java options to be appended to generated options
++#   in JAVA_OPTS (example: "-Dsome.property=foo")
++# - JAVA_MAX_MEM_RATIO: Is used when no `-Xmx` option is given in JAVA_OPTS. This is
++#   used to calculate a default maximal heap memory based on a containers restriction.
++#   If used in a container without any memory constraints for the container then this
++#   option has no effect. If there is a memory constraint then `-Xmx` is set to a ratio
++#   of the container available memory as set here. The default is `50` which means 50%
++#   of the available memory is used as an upper boundary. You can skip this mechanism by
++#   setting this value to `0` in which case no `-Xmx` option is added.
++# - JAVA_INITIAL_MEM_RATIO: Is used when no `-Xms` option is given in JAVA_OPTS. This
++#   is used to calculate a default initial heap memory based on the maximum heap memory.
++#   If used in a container without any memory constraints for the container then this
++#   option has no effect. If there is a memory constraint then `-Xms` is set to a ratio
++#   of the `-Xmx` memory as set here. The default is `25` which means 25% of the `-Xmx`
++#   is used as the initial heap size. You can skip this mechanism by setting this value
++#   to `0` in which case no `-Xms` option is added (example: "25")
++# - JAVA_MAX_INITIAL_MEM: Is used when no `-Xms` option is given in JAVA_OPTS.
++#   This is used to calculate the maximum value of the initial heap memory. If used in
++#   a container without any memory constraints for the container then this option has
++#   no effect. If there is a memory constraint then `-Xms` is limited to the value set
++#   here. The default is 4096MB which means the calculated value of `-Xms` never will
++#   be greater than 4096MB. The value of this variable is expressed in MB (example: "4096")
++# - JAVA_DIAGNOSTICS: Set this to get some diagnostics information to standard output
++#   when things are happening. This option, if set to true, will set
++#  `-XX:+UnlockDiagnosticVMOptions`. Disabled by default (example: "true").
++# - JAVA_DEBUG: If set remote debugging will be switched on. Disabled by default (example:
++#    true").
++# - JAVA_DEBUG_PORT: Port used for remote debugging. Defaults to 5005 (example: "8787").
++# - CONTAINER_CORE_LIMIT: A calculated core limit as described in
++#   https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt. (example: "2")
++# - CONTAINER_MAX_MEMORY: Memory limit given to the container (example: "1024").
++# - GC_MIN_HEAP_FREE_RATIO: Minimum percentage of heap free after GC to avoid expansion.
++#   (example: "20")
++# - GC_MAX_HEAP_FREE_RATIO: Maximum percentage of heap free after GC to avoid shrinking.
++#   (example: "40")
++# - GC_TIME_RATIO: Specifies the ratio of the time spent outside the garbage collection.
++#   (example: "4")
++# - GC_ADAPTIVE_SIZE_POLICY_WEIGHT: The weighting given to the current GC time versus
++#   previous GC times. (example: "90")
++# - GC_METASPACE_SIZE: The initial metaspace size. (example: "20")
++# - GC_MAX_METASPACE_SIZE: The maximum metaspace size. (example: "100")
++# - GC_CONTAINER_OPTIONS: Specify Java GC to use. The value of this variable should
++#   contain the necessary JRE command-line options to specify the required GC, which
++#   will override the default of `-XX:+UseParallelGC` (example: -XX:+UseG1GC).
++# - HTTPS_PROXY: The location of the https proxy. (example: "myuser@127.0.0.1:8080")
++# - HTTP_PROXY: The location of the http proxy. (example: "myuser@127.0.0.1:8080")
++# - NO_PROXY: A comma separated lists of hosts, IP addresses or domains that can be
++#   accessed directly. (example: "foo.example.com,bar.example.com")
++#
++###
++FROM registry.access.redhat.com/ubi9/openjdk-21:1.21
++
++COPY --chown=185 target/{{ .AppJar }} /deployments/
++
++# Uncomment to expose any given port
++# EXPOSE 8080
++USER 185
++# Uncomment to provide any Java option
++# ENV JAVA_OPTS=""
++ENV JAVA_APP_JAR="/deployments/{{ .AppJar }}"
++
++ENTRYPOINT [ "/opt/jboss/container/java/run/run-java.sh" ]
++
+diff --git a/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/readme.md.tmpl b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/readme.md.tmpl
+new file mode 100644
+index 00000000000..e21e3135e42
+--- /dev/null
++++ b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/docker/templates/readme.md.tmpl
+@@ -0,0 +1,31 @@
++# How to build and run a Camel application
++
++This project was generated using [Camel Jbang](https://camel.apache.org/manual/camel-jbang.html). Please, refer the the online documentation for learning more about how to configure the export of your Camel application.
++
++This is a brief guide explaining how to build, "containerize" and run your Camel application.
++
++## Build the Maven project
++
++```bash
++./mvnw clean package
++```
++
++The application could now immediately run:
++
++```bash
++java -jar {{ .AppRuntimeJar }}
++```
++
++## Create a Docker container
++
++You can create a container image directly from the `src/main/docker` resources. Here you have a precompiled base configuration which can be enhanced with any further required configuration.
++
++```bash
++docker build -f src/main/docker/Dockerfile -t {{ .ArtifactId }}:{{ .Version }} .
++```
++
++Once the application is published, you can run it directly from the container:
++
++```bash
++docker run -it {{ .ArtifactId }}:{{ .Version }}
++```
+diff --git a/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/spring-boot-pom.tmpl b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/spring-boot-pom.tmpl
+new file mode 100644
+index 00000000000..67d2be49333
+--- /dev/null
++++ b/catalog/camel-catalog-provider-springboot/src/main/resources/org/apache/camel/catalog/camel-jbang/spring-boot-pom.tmpl
+@@ -0,0 +1,134 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
++
++  	<modelVersion>4.0.0</modelVersion>
++
++    <groupId>{{ .GroupId }}</groupId>
++    <artifactId>{{ .ArtifactId }}</artifactId>
++    <packaging>jar</packaging>
++    <version>{{ .Version }}</version>
++
++	<properties>
++		<java.version>{{ .JavaVersion }}</java.version>
++		<maven.compiler.source>${java.version}</maven.compiler.source>
++		<maven.compiler.target>${java.version}</maven.compiler.target>
++		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
++		<spring.boot-version>{{ .SpringBootVersion }}</spring.boot-version>
++		<surefire.plugin.version>3.5.0</surefire.plugin.version>
++		<jkube.generator.from>registry.access.redhat.com/ubi9/openjdk-17:latest</jkube.generator.from>
++		<camel.spring.boot-version>{{ .CamelSpringBootVersion }}</camel.spring.boot-version>
++{{ .BuildProperties }}
++	</properties>
++
++	<dependencyManagement>
++		<dependencies>
++			<dependency>
++				<groupId>com.redhat.camel.springboot.platform</groupId>
++				<artifactId>camel-spring-boot-bom</artifactId>
++				<version>${camel.spring.boot-version}</version>
++				<type>pom</type>
++				<scope>import</scope>
++			</dependency>
++		</dependencies>
++	</dependencyManagement>
++
++{{ .MavenRepositories }}
++    <dependencies>
++		<dependency>
++			<groupId>org.springframework.boot</groupId>
++			<artifactId>spring-boot-starter-web</artifactId>
++			<exclusions>
++				<exclusion>
++				    <groupId>org.springframework.boot</groupId>
++				    <artifactId>spring-boot-starter-tomcat</artifactId>
++				</exclusion>
++			</exclusions>
++		</dependency>
++		<dependency>
++			<groupId>org.springframework.boot</groupId>
++			<artifactId>spring-boot-starter-undertow</artifactId>
++		</dependency>
++		<dependency>
++			<groupId>org.springframework.boot</groupId>
++			<artifactId>spring-boot-starter-actuator</artifactId>
++		</dependency>
++
++		<dependency>
++			<groupId>org.apache.camel.springboot</groupId>
++			<artifactId>camel-spring-boot-starter</artifactId>
++		</dependency>
++{{ .CamelDependencies }}
++
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-test</artifactId>
++            <scope>test</scope>
++        </dependency>
++        <dependency>
++            <groupId>org.apache.camel</groupId>
++            <artifactId>camel-test-spring-junit5</artifactId>
++            <scope>test</scope>
++        </dependency>
++    </dependencies>
++
++    <build>
++        <plugins>
++			<plugin>
++				<groupId>org.apache.maven.plugins</groupId>
++				<artifactId>maven-compiler-plugin</artifactId>
++				<configuration>
++					<release>${java.version}</release>
++				</configuration>
++			</plugin>
++            <plugin>
++                <groupId>org.springframework.boot</groupId>
++                <artifactId>spring-boot-maven-plugin</artifactId>
++                <version>${spring.boot-version}</version>
++                <executions>
++                    <execution>
++                        <goals>
++                            <goal>repackage</goal>
++                        </goals>
++                    </execution>
++                </executions>
++            </plugin>
++            <plugin>
++                <groupId>com.redhat.camel.springboot.platform</groupId>
++                <artifactId>patch-maven-plugin</artifactId>
++                <version>${camel.spring.boot-version}</version>
++                <extensions>true</extensions>
++                <configuration>
++                    <skip>false</skip>
++                </configuration>
++            </plugin>
++        </plugins>
++    </build>
++
++	<profiles>
++		<profile>
++			<id>openshift</id>
++			<build>
++				<defaultGoal>install</defaultGoal>
++				<plugins>
++					<plugin>
++						<groupId>org.eclipse.jkube</groupId>
++						<artifactId>openshift-maven-plugin</artifactId>
++						<version>${openshift-maven-plugin-version}</version>
++						<executions>
++							<execution>
++								<goals>
++									<goal>resource</goal>
++									<goal>build</goal>
++									<goal>apply</goal>
++								</goals>
++							</execution>
++						</executions>
++					</plugin>
++				</plugins>
++			</build>
++		</profile>
++	</profiles>
++
++</project>
+diff --git a/components-starter/camel-aws2-cw-starter/pom.xml b/components-starter/camel-aws2-cw-starter/pom.xml
+index eb9a13ea482..7b039cb5d22 100644
+--- a/components-starter/camel-aws2-cw-starter/pom.xml
++++ b/components-starter/camel-aws2-cw-starter/pom.xml
+@@ -50,7 +50,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-aws2-ddb-starter/pom.xml b/components-starter/camel-aws2-ddb-starter/pom.xml
+index 19f7abae2e3..88ea7b465f6 100644
+--- a/components-starter/camel-aws2-ddb-starter/pom.xml
++++ b/components-starter/camel-aws2-ddb-starter/pom.xml
+@@ -50,7 +50,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-aws2-ddb-starter/src/test/java/org/apache/camel/component/aws2/ddbstream/Ddb2StreamTest.java b/components-starter/camel-aws2-ddb-starter/src/test/java/org/apache/camel/component/aws2/ddbstream/Ddb2StreamTest.java
+index bf9e5efa684..3e63ee156dc 100644
+--- a/components-starter/camel-aws2-ddb-starter/src/test/java/org/apache/camel/component/aws2/ddbstream/Ddb2StreamTest.java
++++ b/components-starter/camel-aws2-ddb-starter/src/test/java/org/apache/camel/component/aws2/ddbstream/Ddb2StreamTest.java
+@@ -33,6 +33,7 @@ import org.apache.camel.test.infra.aws2.clients.AWSSDKClientUtils;
+ import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
+ import org.junit.jupiter.api.AfterAll;
+ import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Disabled;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.condition.DisabledIfSystemProperty;
+ import org.springframework.boot.test.context.SpringBootTest;
+@@ -56,10 +57,15 @@ import static org.awaitility.Awaitility.await;
+ 
+ @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
+ @CamelSpringBootTest
+-@SpringBootTest(classes = { CamelAutoConfiguration.class, Ddb2StreamTest.class,
+-        Ddb2StreamTest.TestConfiguration.class })
+-@DisabledIfSystemProperty(named = "ci.env.name", matches = "github.com", disabledReason = "Disabled on GH Action due to Docker limit")
+-class Ddb2StreamTest extends BaseDdb2 {
++@SpringBootTest(
++        classes = {
++                CamelAutoConfiguration.class,
++                Ddb2StreamTest.class,
++                Ddb2StreamTest.TestConfiguration.class
++        }
++)
++@Disabled
++class Ddb2StreamTest extends BaseDdb2{
+ 
+     private final static String tableName = "TestTable";
+ 
+diff --git a/components-starter/camel-aws2-kinesis-starter/pom.xml b/components-starter/camel-aws2-kinesis-starter/pom.xml
+index e6c4a50b683..1be4a752ae1 100644
+--- a/components-starter/camel-aws2-kinesis-starter/pom.xml
++++ b/components-starter/camel-aws2-kinesis-starter/pom.xml
+@@ -51,7 +51,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-aws2-kinesis-starter/src/test/java/org/apache/camel/component/aws2/kinesis/KinesisComponentTest.java b/components-starter/camel-aws2-kinesis-starter/src/test/java/org/apache/camel/component/aws2/kinesis/KinesisComponentTest.java
+index 53d6684663f..d4ccebb4863 100644
+--- a/components-starter/camel-aws2-kinesis-starter/src/test/java/org/apache/camel/component/aws2/kinesis/KinesisComponentTest.java
++++ b/components-starter/camel-aws2-kinesis-starter/src/test/java/org/apache/camel/component/aws2/kinesis/KinesisComponentTest.java
+@@ -27,6 +27,7 @@ import org.apache.camel.test.infra.aws2.clients.AWSSDKClientUtils;
+ import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
+ import org.junit.jupiter.api.AfterAll;
+ import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Disabled;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.condition.DisabledIfSystemProperty;
+ import org.springframework.boot.test.context.SpringBootTest;
+@@ -39,9 +40,14 @@ import software.amazon.awssdk.services.kinesis.model.CreateStreamRequest;
+ //Based on CwComponentIT
+ @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
+ @CamelSpringBootTest
+-@SpringBootTest(classes = { CamelAutoConfiguration.class, KinesisComponentTest.class,
+-        KinesisComponentTest.TestConfiguration.class })
+-@DisabledIfSystemProperty(named = "ci.env.name", matches = "github.com", disabledReason = "Disabled on GH Action due to Docker limit")
++@SpringBootTest(
++        classes = {
++                CamelAutoConfiguration.class,
++                KinesisComponentTest.class,
++                KinesisComponentTest.TestConfiguration.class
++        }
++)
++@Disabled("API rate limit exceeded")
+ public class KinesisComponentTest extends BaseKinesis {
+ 
+     @EndpointInject("mock:result")
+diff --git a/components-starter/camel-aws2-s3-starter/pom.xml b/components-starter/camel-aws2-s3-starter/pom.xml
+index fe6628a5dd8..43b9e5fc3eb 100644
+--- a/components-starter/camel-aws2-s3-starter/pom.xml
++++ b/components-starter/camel-aws2-s3-starter/pom.xml
+@@ -50,7 +50,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-aws2-sns-starter/pom.xml b/components-starter/camel-aws2-sns-starter/pom.xml
+index 8349c0dbc25..5c1fc81c2e7 100644
+--- a/components-starter/camel-aws2-sns-starter/pom.xml
++++ b/components-starter/camel-aws2-sns-starter/pom.xml
+@@ -50,7 +50,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-aws2-sqs-starter/pom.xml b/components-starter/camel-aws2-sqs-starter/pom.xml
+index 9401cb6643a..e2f218bb4be 100644
+--- a/components-starter/camel-aws2-sqs-starter/pom.xml
++++ b/components-starter/camel-aws2-sqs-starter/pom.xml
+@@ -56,7 +56,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-aws-v2</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-cassandraql-starter/pom.xml b/components-starter/camel-cassandraql-starter/pom.xml
+index e46872c09df..c80965eeea4 100644
+--- a/components-starter/camel-cassandraql-starter/pom.xml
++++ b/components-starter/camel-cassandraql-starter/pom.xml
+@@ -43,7 +43,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-cassandra</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
 diff --git a/components-starter/camel-cxf-rest-starter/pom.xml b/components-starter/camel-cxf-rest-starter/pom.xml
-index 4e6c15a7771..ca4ef3f8b89 100644
+index 46ac98662ed..164fb96015e 100644
 --- a/components-starter/camel-cxf-rest-starter/pom.xml
 +++ b/components-starter/camel-cxf-rest-starter/pom.xml
-@@ -43,6 +43,88 @@
+@@ -43,6 +43,89 @@
        <artifactId>cxf-spring-boot-starter-jaxrs</artifactId>
        <version>${cxf-version}</version>
      </dependency>
@@ -268,6 +1413,7 @@ index 4e6c15a7771..ca4ef3f8b89 100644
 +    <dependency>
 +      <groupId>org.apache.camel.springboot</groupId>
 +      <artifactId>camel-jetty-starter</artifactId>
++      <version>${camel-spring-boot-community.version}</version>
 +      <scope>test</scope>
 +    </dependency>
 +    <dependency>
@@ -343,7 +1489,7 @@ index 4e6c15a7771..ca4ef3f8b89 100644
      <!--START OF GENERATED CODE-->
      <dependency>
        <groupId>org.apache.camel.springboot</groupId>
-@@ -50,4 +132,43 @@
+@@ -50,4 +133,43 @@
      </dependency>
      <!--END OF GENERATED CODE-->
    </dependencies>
@@ -3768,7 +4914,7 @@ index 00000000000..0ec4a575e43
 +}
 diff --git a/components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/rest/springboot/CxfRsProducerSessionTest.java b/components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/rest/springboot/CxfRsProducerSessionTest.java
 new file mode 100644
-index 00000000000..e01db825e4b
+index 00000000000..a65a8584f6b
 --- /dev/null
 +++ b/components-starter/camel-cxf-rest-starter/src/test/java/org/apache/camel/component/cxf/rest/springboot/CxfRsProducerSessionTest.java
 @@ -0,0 +1,126 @@
@@ -6192,7 +7338,7 @@ index 00000000000..76a87228f48
 +    </route>
 +  </routes>
 diff --git a/components-starter/camel-cxf-soap-starter/pom.xml b/components-starter/camel-cxf-soap-starter/pom.xml
-index 62ae50502b5..feb87db2d62 100644
+index c1c5a4c3cfd..71533d95159 100644
 --- a/components-starter/camel-cxf-soap-starter/pom.xml
 +++ b/components-starter/camel-cxf-soap-starter/pom.xml
 @@ -43,6 +43,104 @@
@@ -12066,10 +13212,10 @@ index 00000000000..4c0015453e1
 +}
 diff --git a/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/greeterroute/CxfPayloadProviderRouterTest.java b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/greeterroute/CxfPayloadProviderRouterTest.java
 new file mode 100644
-index 00000000000..f9620380f66
+index 00000000000..f2c83d1d959
 --- /dev/null
 +++ b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/greeterroute/CxfPayloadProviderRouterTest.java
-@@ -0,0 +1,186 @@
+@@ -0,0 +1,188 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one or more
 + * contributor license agreements.  See the NOTICE file distributed with
@@ -12096,6 +13242,7 @@ index 00000000000..f9620380f66
 +
 +import org.apache.camel.builder.RouteBuilder;
 +import org.apache.camel.component.cxf.common.DataFormat;
++import org.apache.camel.component.cxf.common.message.CxfConstants;
 +import org.apache.camel.component.cxf.jaxws.CxfEndpoint;
 +import org.apache.camel.component.cxf.spring.jaxws.CxfSpringEndpoint;
 +import org.apache.camel.spring.boot.CamelAutoConfiguration;
@@ -12245,8 +13392,9 @@ index 00000000000..f9620380f66
 +                @Override
 +                public void configure() {
 +                    from("cxf:bean:routerEndpoint")
-+                            .setHeader("operationNamespace", constant("http://camel.apache.org/cxf/jaxws/dispatch"))
-+                            .setHeader("operationName", constant("Invoke"))
++                            .setHeader(CxfConstants.OPERATION_NAMESPACE,
++                                    constant("http://camel.apache.org/cxf/jaxws/dispatch"))
++                            .setHeader(CxfConstants.OPERATION_NAME, constant("Invoke"))
 +                            .to("cxf:bean:serviceEndpoint");
 +                }
 +            };
@@ -16358,7 +17506,7 @@ index 00000000000..c0c94683202
 +}
 diff --git a/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/springxml/CXFMultiPartTest.java b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/springxml/CXFMultiPartTest.java
 new file mode 100644
-index 00000000000..cce85f79049
+index 00000000000..e0ed7958522
 --- /dev/null
 +++ b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/springxml/CXFMultiPartTest.java
 @@ -0,0 +1,122 @@
@@ -18059,10 +19207,10 @@ index 00000000000..e3d359cbf5f
 +}
 diff --git a/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingPAYLOADTest.java b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingPAYLOADTest.java
 new file mode 100644
-index 00000000000..7054875e0c0
+index 00000000000..30fac97eb27
 --- /dev/null
 +++ b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingPAYLOADTest.java
-@@ -0,0 +1,192 @@
+@@ -0,0 +1,194 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one or more
 + * contributor license agreements.  See the NOTICE file distributed with
@@ -18156,6 +19304,7 @@ index 00000000000..7054875e0c0
 +    
 +    @BeforeEach
 +    public void setUp() throws Exception {
++        System.setProperty("org.apache.cxf.ws.addressing.decoupled.enabled", "true");
 +        JaxWsServerFactoryBean svrBean = new JaxWsServerFactoryBean();
 +        svrBean.setAddress("/WSAddressingPAYLOADTest/SoapContext/backendService");
 +        svrBean.setServiceClass(Greeter.class);
@@ -18169,6 +19318,7 @@ index 00000000000..7054875e0c0
 +        if (serviceEndpoint != null) {
 +            serviceEndpoint.stop();
 +        }
++        System.clearProperty("org.apache.cxf.ws.addressing.decoupled.enabled");
 +    }
 +    
 +    @Test
@@ -18257,10 +19407,10 @@ index 00000000000..7054875e0c0
 +}
 diff --git a/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingTest.java b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingTest.java
 new file mode 100644
-index 00000000000..817a408b8b6
+index 00000000000..df77d41b482
 --- /dev/null
 +++ b/components-starter/camel-cxf-soap-starter/src/test/java/org/apache/camel/component/cxf/soap/springboot/wsa/WSAddressingTest.java
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,191 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one or more
 + * contributor license agreements.  See the NOTICE file distributed with
@@ -18354,6 +19504,7 @@ index 00000000000..817a408b8b6
 +    
 +    @BeforeEach
 +    public void setUp() throws Exception {
++        System.setProperty("org.apache.cxf.ws.addressing.decoupled.enabled", "true");
 +        JaxWsServerFactoryBean svrBean = new JaxWsServerFactoryBean();
 +        svrBean.setAddress("/WSAddressingTest/SoapContext/backendService");
 +        svrBean.setServiceClass(Greeter.class);
@@ -18367,6 +19518,7 @@ index 00000000000..817a408b8b6
 +        if (serviceEndpoint != null) {
 +            serviceEndpoint.stop();
 +        }
++        System.clearProperty("org.apache.cxf.ws.addressing.decoupled.enabled");
 +    }
 +    
 +    @Test
@@ -20736,12 +21888,709 @@ index 00000000000..57b1c40c019
 +		</jaxws:properties>
 +	</jaxws:endpoint>
 +</beans>
-diff --git a/components-starter/camel-cxf-soap-starter/src/test/resources/simple-jaas.conf b/components-starter/camel-cxf-soap-starter/src/test/resources/simple-jaas.conf
+diff --git a/components-starter/camel-fhir-starter/pom.xml b/components-starter/camel-fhir-starter/pom.xml
+index 2999d3441eb..1854c0acaf5 100644
+--- a/components-starter/camel-fhir-starter/pom.xml
++++ b/components-starter/camel-fhir-starter/pom.xml
+@@ -78,7 +78,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-fhir</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-ftp-starter/pom.xml b/components-starter/camel-ftp-starter/pom.xml
+index 873eac8f060..19161b472e6 100644
+--- a/components-starter/camel-ftp-starter/pom.xml
++++ b/components-starter/camel-ftp-starter/pom.xml
+@@ -54,7 +54,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-ftp</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+@@ -65,12 +65,6 @@
+       <version>${sshd-version}</version>
+       <scope>test</scope>
+     </dependency>
+-    <dependency>
+-      <groupId>org.apache.sshd</groupId>
+-      <artifactId>sshd-scp</artifactId>
+-      <version>${sshd-version}</version>
+-      <scope>test</scope>
+-    </dependency>
+     <!-- for testing sftp through http proxy -->
+     <dependency>
+       <groupId>org.littleshoot</groupId>
+@@ -88,6 +82,13 @@
+         </exclusion>
+       </exclusions>
+     </dependency>
++    <!-- This override is needed by littleproxy during testing only -->
++    <dependency>
++      <groupId>com.google.guava</groupId>
++      <artifactId>guava</artifactId>
++      <version>20.0</version>
++      <scope>test</scope>
++    </dependency>
+     <!--START OF GENERATED CODE-->
+     <dependency>
+       <groupId>org.apache.camel.springboot</groupId>
+diff --git a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpEmbeddedService.java b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpEmbeddedService.java
+index 45347fbc72d..05aa9bf8539 100644
+--- a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpEmbeddedService.java
++++ b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpEmbeddedService.java
+@@ -26,7 +26,6 @@ import org.apache.sshd.common.keyprovider.FileKeyPairProvider;
+ import org.apache.sshd.common.session.helpers.AbstractSession;
+ import org.apache.sshd.common.signature.BuiltinSignatures;
+ import org.apache.sshd.common.signature.Signature;
+-import org.apache.sshd.scp.server.ScpCommandFactory;
+ import org.apache.sshd.server.SshServer;
+ import org.apache.sshd.server.auth.pubkey.PublickeyAuthenticator;
+ import org.apache.sshd.sftp.server.SftpSubsystemFactory;
+@@ -82,7 +81,6 @@ public class SftpEmbeddedService extends AbstractTestService implements FtpServi
+         sshd.setPort(port);
+         sshd.setKeyPairProvider(new FileKeyPairProvider(Paths.get("src/test/resources/hostkey.pem")));
+         sshd.setSubsystemFactories(Collections.singletonList(new SftpSubsystemFactory()));
+-        sshd.setCommandFactory(new ScpCommandFactory());
+         sshd.setPasswordAuthenticator((username, password, session) -> true);
+         sshd.setPublickeyAuthenticator(getPublickeyAuthenticator());
+ 
+diff --git a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpKeyExchangeProtocolsTest.java b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpKeyExchangeProtocolsTest.java
+index e2e51b33ba5..a8c057682ee 100644
+--- a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpKeyExchangeProtocolsTest.java
++++ b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpKeyExchangeProtocolsTest.java
+@@ -84,7 +84,9 @@ public class SftpKeyExchangeProtocolsTest extends BaseSftp {
+             exception = exception.getCause();
+         }
+ 
+-        MatcherAssert.assertThat(errorMessages, Matchers.hasItem("Algorithm negotiation fail"));
++        org.assertj.core.api.Assertions
++                .assertThat(errorMessages)
++                .anyMatch(o -> o.contains("Algorithm negotiation fail"));
+     }
+ 
+     @Test
+diff --git a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpSimpleProduceThroughProxyTest.java b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpSimpleProduceThroughProxyTest.java
+index 013f8256ee4..796eb474c3a 100644
+--- a/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpSimpleProduceThroughProxyTest.java
++++ b/components-starter/camel-ftp-starter/src/test/java/org/apache/camel/component/file/remote/springboot/sftp/SftpSimpleProduceThroughProxyTest.java
+@@ -111,7 +111,6 @@ public class SftpSimpleProduceThroughProxyTest extends BaseSftp {
+ 
+     @Configuration
+     public class TestConfiguration extends BaseFtp.TestConfiguration {
+-        @Bean
+         public RouteBuilder routeBuilder() {
+ 
+             return new RouteBuilder() {
+diff --git a/components-starter/camel-hashicorp-vault-starter/pom.xml b/components-starter/camel-hashicorp-vault-starter/pom.xml
+index d0029c05df2..886212a4176 100644
+--- a/components-starter/camel-hashicorp-vault-starter/pom.xml
++++ b/components-starter/camel-hashicorp-vault-starter/pom.xml
+@@ -53,7 +53,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-hashicorp-vault</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-hl7-starter/pom.xml b/components-starter/camel-hl7-starter/pom.xml
+index 8b586bd0dac..54df5dca1bf 100644
+--- a/components-starter/camel-hl7-starter/pom.xml
++++ b/components-starter/camel-hl7-starter/pom.xml
+@@ -90,7 +90,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-mina</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <scope>test</scope>
+     </dependency>
+     <!--START OF GENERATED CODE-->
+diff --git a/components-starter/camel-infinispan-starter/pom.xml b/components-starter/camel-infinispan-starter/pom.xml
+index 9bd68e5b984..f95ba8729ef 100644
+--- a/components-starter/camel-infinispan-starter/pom.xml
++++ b/components-starter/camel-infinispan-starter/pom.xml
+@@ -90,7 +90,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-infinispan</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-kafka-starter/pom.xml b/components-starter/camel-kafka-starter/pom.xml
+index 7a54e446b69..8e06530813b 100644
+--- a/components-starter/camel-kafka-starter/pom.xml
++++ b/components-starter/camel-kafka-starter/pom.xml
+@@ -56,7 +56,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-kafka</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-mina-sftp-starter/pom.xml b/components-starter/camel-mina-sftp-starter/pom.xml
+index a561b0313aa..c7276f8cf01 100644
+--- a/components-starter/camel-mina-sftp-starter/pom.xml
++++ b/components-starter/camel-mina-sftp-starter/pom.xml
+@@ -42,7 +42,7 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-ftp</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-mongodb-starter/pom.xml b/components-starter/camel-mongodb-starter/pom.xml
+index e88b592b436..bcc243b0062 100644
+--- a/components-starter/camel-mongodb-starter/pom.xml
++++ b/components-starter/camel-mongodb-starter/pom.xml
+@@ -43,14 +43,14 @@
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-mongodb</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+     <dependency>
+       <groupId>org.apache.camel</groupId>
+       <artifactId>camel-test-infra-common</artifactId>
+-      <version>${camel-version}</version>
++      <version>${camel-community-version}</version>
+       <type>test-jar</type>
+       <scope>test</scope>
+     </dependency>
+diff --git a/components-starter/camel-slack-starter/pom.xml b/components-starter/camel-slack-starter/pom.xml
+index eefb90e9017..a76ebf1fe16 100644
+--- a/components-starter/camel-slack-starter/pom.xml
++++ b/components-starter/camel-slack-starter/pom.xml
+@@ -42,7 +42,7 @@
+     <dependency>
+       <groupId>org.apache.camel.springboot</groupId>
+       <artifactId>camel-undertow-starter</artifactId>
+-      <version>${project.version}</version>
++      <version>${camel-spring-boot-community.version}</version>
+       <scope>test</scope>
+     </dependency>
+     <!--START OF GENERATED CODE-->
+diff --git a/core/camel-spring-boot-xml/pom.xml b/core/camel-spring-boot-xml/pom.xml
+index 5c0eb742809..375776cbcb4 100644
+--- a/core/camel-spring-boot-xml/pom.xml
++++ b/core/camel-spring-boot-xml/pom.xml
+@@ -108,7 +108,7 @@
+         <dependency>
+             <groupId>org.apache.camel</groupId>
+             <artifactId>camel-jetty</artifactId>
+-            <version>${camel-version}</version>
++            <version>${camel-community-version}</version>
+             <scope>test</scope>
+         </dependency>
+     </dependencies>
+diff --git a/tooling/camel-spring-boot-dependencies-generator/pom.xml b/tooling/camel-spring-boot-dependencies-generator/pom.xml
+index 62e5493e2f3..4b868dc0f6a 100644
+--- a/tooling/camel-spring-boot-dependencies-generator/pom.xml
++++ b/tooling/camel-spring-boot-dependencies-generator/pom.xml
+@@ -102,6 +102,12 @@
+                             <!-- These artifacts should not be included in the final (generated) BOM -->
+ 
+                             <!-- Different versions from the ones provided by spring-boot -->
++                            <exclude>io.micrometer:*</exclude>
++                            <exclude>org.apache.commons:commons-lang3</exclude>
++
++                            <exclude>net.bytebuddy:byte-buddy-agent</exclude>
++                            <exclude>net.bytebuddy:byte-buddy</exclude>
++                            <exclude>org.xmlunit:xmlunit-assertj3</exclude>
+                             <exclude>de.flapdoodle*:*</exclude>
+                             <exclude>org.apache.activemq:*</exclude>
+                             <exclude>org.apache.commons:commons-pool2</exclude>
+diff --git a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/AbstractSpringBootGenerator.java b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/AbstractSpringBootGenerator.java
+index d451a2302ba..7717d97d152 100644
+--- a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/AbstractSpringBootGenerator.java
++++ b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/AbstractSpringBootGenerator.java
+@@ -89,8 +89,11 @@ public abstract class AbstractSpringBootGenerator extends AbstractMojo {
+     }
+ 
+     protected String getMainDepGroupId() {
+-        if ("camel-spring-boot-starter".equals(project.getArtifactId())) {
++        String artifactId = project.getArtifactId();
++        if ("camel-spring-boot-starter".equals(artifactId)) {
+             return "org.apache.camel.springboot";
++        } else if ("camel-sap-starter".equals(artifactId) || "camel-cics-starter".equals(artifactId)) {
++            return "org.fusesource";
+         } else {
+             // others are from camel
+             return "org.apache.camel";
+@@ -123,9 +126,10 @@ public abstract class AbstractSpringBootGenerator extends AbstractMojo {
+     protected Map<String, Supplier<String>> getJSonFiles(JarFile componentJar) {
+         Artifact mainDep = getMainDep();
+         Map<String, Supplier<String>> files;
+-        files = componentJar.stream().filter(je -> je.getName().endsWith(".json"))
+-                .collect(Collectors.toMap(je -> "jar:" + mainDep.getFile().toURI() + "!" + je.getName(),
+-                        je -> cache(() -> loadJson(componentJar, je))));
++        files = componentJar.stream()
++            .filter(je -> je.getName().endsWith(".json"))
++            .collect(Collectors.toMap(je -> "jar:" + mainDep.getFile().toURI().toString() + "!" + je.getName(),
++                    je -> cache(() -> loadJson(componentJar, je))));
+         return files;
+     }
+ 
+@@ -223,7 +227,8 @@ public abstract class AbstractSpringBootGenerator extends AbstractMojo {
+ 
+     protected String loadJsonOfType(Map<String, Supplier<String>> jsonFiles, String modelName, String type) {
+         for (Map.Entry<String, Supplier<String>> entry : jsonFiles.entrySet()) {
+-            if (entry.getKey().endsWith("/" + modelName) || entry.getKey().endsWith("!" + modelName)) {
++            if (entry.getKey().endsWith("/" + modelName)
++                    || entry.getKey().endsWith("!" + modelName)) {
+                 String json = entry.getValue().get();
+                 if (json.contains("\"kind\": \"" + type + "\"")) {
+                     return json;
+diff --git a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomDependenciesGeneratorMojo.java b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomDependenciesGeneratorMojo.java
+index 6beb0060035..2753f014c80 100644
+--- a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomDependenciesGeneratorMojo.java
++++ b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomDependenciesGeneratorMojo.java
+@@ -69,6 +69,7 @@ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.Comparator;
+ import java.util.HashSet;
++import java.util.HashMap;
+ import java.util.List;
+ import java.util.Set;
+ import java.util.TreeSet;
+@@ -142,6 +143,15 @@ public class BomDependenciesGeneratorMojo extends AbstractMojo {
+     @Parameter(defaultValue = "${basedir}/../../components-starter")
+     protected File startersDir;
+ 
++    @Parameter(defaultValue = "${basedir}/../../product/src/main/resources/required-productized-camel-artifacts.txt")
++    protected File requiredProductizedCamelSpringBootArtifactsFile;
++
++    @Parameter(property = "bom.narayanaSpringBootVersion", defaultValue = "${narayana-spring-boot.version}")
++    protected String narayanaSpringBootVersion;
++
++    @Parameter(property = "bom.camelCommunityVersion", defaultValue = "${camel-spring-boot-community.version}")
++    protected String camelCommunityVersion;
++
+     /**
+      * The user configuration
+      */
+@@ -174,6 +184,24 @@ public class BomDependenciesGeneratorMojo extends AbstractMojo {
+         }
+     }
+ 
++    /*
++     * Method that checks the list of dependencies for an existing entry for the same g:a to avoid
++     * collisions and duplicates.
++     */
++    private boolean dependencyExists(List<Dependency> outDependencies, Dependency depToCheck) {
++        for (Dependency dep : outDependencies) {
++            if ((dep.getGroupId().equals(depToCheck.getGroupId()))
++                && (dep.getArtifactId().equals(depToCheck.getArtifactId()))) {
++                getLog().error("Trying to add " + depToCheck.getGroupId() + ":" + depToCheck.getArtifactId() + ":"
++                    + depToCheck.getVersion() + ":" + depToCheck.getClassifier() + " to the list of dependencies "
++                    + "but " + dep.getGroupId() + ":" + dep.getArtifactId() + ":" + dep.getVersion() + ":" + dep.getClassifier()
++                    + " already was found in the list");
++                return true;
++            }
++        }
++        return false;
++    }
++
+     private List<Dependency> enhance(List<Dependency> dependencyList) throws IOException {
+         List<Dependency> outDependencies = new ArrayList<>();
+ 
+@@ -210,18 +238,24 @@ public class BomDependenciesGeneratorMojo extends AbstractMojo {
+             }
+         }
+ 
+-        Files.list(startersDir.toPath()).filter(Files::isDirectory)
++        HashMap<String, Boolean> productizedArtifacts = RequiredProductizedArtifactsReader.getProductizedCSBArtifacts(requiredProductizedCamelSpringBootArtifactsFile);
++
++        Files.list(startersDir.toPath())
++                .filter(Files::isDirectory)
+                 // must have a pom.xml to be active
+                 .filter(d -> {
+                     File pom = new File(d.toFile(), "pom.xml");
+                     return pom.isFile() && pom.exists();
+-                }).map(dir -> {
++                })
++                .map(dir -> {
+                     Dependency dep = new Dependency();
+                     dep.setGroupId("org.apache.camel.springboot");
+                     dep.setArtifactId(dir.getFileName().toString());
+-                    dep.setVersion("${project.version}");
++                    dep.setVersion(productizedArtifacts.containsKey(dir.getFileName().toString()) ? "${project.version}"
++                        : camelCommunityVersion);
+                     return dep;
+-                }).forEach(outDependencies::add);
++                })
++                .forEach(outDependencies::add);
+ 
+         // include core starters
+         Dependency dep = new Dependency();
+diff --git a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomGeneratorMojo.java b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomGeneratorMojo.java
+index 915ef17f9cf..8461a00400b 100644
+--- a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomGeneratorMojo.java
++++ b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/BomGeneratorMojo.java
+@@ -24,7 +24,12 @@ import java.io.StringWriter;
+ import java.nio.file.Files;
+ import java.util.ArrayList;
+ import java.util.Comparator;
++import java.util.HashMap;
+ import java.util.List;
++import java.util.Map;
++import java.util.function.Predicate;
++import java.util.stream.Collectors;
++
+ import javax.xml.XMLConstants;
+ import javax.xml.parsers.DocumentBuilder;
+ import javax.xml.parsers.DocumentBuilderFactory;
+@@ -39,14 +44,31 @@ import javax.xml.xpath.XPathExpression;
+ import javax.xml.xpath.XPathExpressionException;
+ import javax.xml.xpath.XPathFactory;
+ import org.apache.commons.io.IOUtils;
++import org.apache.maven.RepositoryUtils;
++import org.apache.maven.artifact.Artifact;
++import org.apache.maven.artifact.repository.ArtifactRepository;
+ import org.apache.maven.model.Dependency;
+ import org.apache.maven.model.Exclusion;
++import org.apache.maven.model.Model;
++import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
+ import org.apache.maven.plugin.AbstractMojo;
+ import org.apache.maven.plugin.MojoExecutionException;
++import org.apache.maven.plugins.annotations.Component;
+ import org.apache.maven.plugins.annotations.LifecyclePhase;
+ import org.apache.maven.plugins.annotations.Mojo;
+ import org.apache.maven.plugins.annotations.Parameter;
+ import org.apache.maven.project.MavenProject;
++import org.eclipse.aether.RepositorySystem;
++import org.eclipse.aether.RepositorySystemSession;
++import org.eclipse.aether.artifact.DefaultArtifact;
++import org.eclipse.aether.collection.CollectRequest;
++import org.eclipse.aether.resolution.ArtifactDescriptorException;
++import org.eclipse.aether.resolution.ArtifactDescriptorRequest;
++import org.eclipse.aether.resolution.ArtifactDescriptorResult;
++import org.eclipse.aether.resolution.ArtifactRequest;
++import org.eclipse.aether.resolution.ArtifactResult;
++import org.eclipse.aether.resolution.DependencyRequest;
++import org.eclipse.aether.resolution.DependencyResolutionException;
+ import org.w3c.dom.Document;
+ import org.w3c.dom.Element;
+ import org.w3c.dom.Node;
+@@ -79,6 +101,27 @@ public class BomGeneratorMojo extends AbstractMojo {
+     @Parameter(defaultValue = "${basedir}/../../components-starter")
+     protected File startersDir;
+ 
++    @Parameter(defaultValue = "${basedir}/../../product/src/main/resources/required-productized-camel-artifacts.txt")
++    protected File requiredProductizedCamelSpringBootArtifactsFile;
++
++    @Parameter(property = "bom.camelCommunityVersion", defaultValue = "${camel-spring-boot-community.version}")
++    protected String camelCommunityVersion;
++
++    @Parameter(property = "bom.narayanaSpringBoootVersion", defaultValue = "${narayana-spring-boot.version}")
++    protected String narayanaSpringBootVersion;
++
++    @Parameter(property = "bom.camelVersion", defaultValue = "${camel-version}")
++    protected String camelVersion;
++
++    @Component
++    protected RepositorySystem repositorySystem;
++
++    @Parameter(defaultValue="${repositorySystemSession}", readonly = true, required = true)
++    protected RepositorySystemSession repoSession;
++
++    @Parameter(property = "project.remoteArtifactRepositories", readonly = true, required = true)
++    protected List<ArtifactRepository> remoteRepositories;
++
+     @Override
+     public void execute() throws MojoExecutionException {
+         try {
+@@ -95,6 +138,12 @@ public class BomGeneratorMojo extends AbstractMojo {
+     private List<Dependency> starters() throws IOException {
+         List<Dependency> outDependencies = new ArrayList<>();
+ 
++        HashMap<String, Boolean> productizedArtifacts = RequiredProductizedArtifactsReader.getProductizedCSBArtifacts(requiredProductizedCamelSpringBootArtifactsFile);
++
++        for (String s : productizedArtifacts.keySet()) {
++            System.out.println("Starter [" + s  + "] " + productizedArtifacts.get(s));
++        }
++
+         Files.list(startersDir.toPath()).filter(Files::isDirectory)
+                 // must have a pom.xml to be active
+                 .filter(d -> {
+@@ -104,7 +153,7 @@ public class BomGeneratorMojo extends AbstractMojo {
+                     Dependency dep = new Dependency();
+                     dep.setGroupId("org.apache.camel.springboot");
+                     dep.setArtifactId(dir.getFileName().toString());
+-                    dep.setVersion(project.getVersion());
++                    dep.setVersion(productizedArtifacts.containsKey(dir.getFileName().toString()) ? "${project.version}" : camelCommunityVersion);
+                     return dep;
+                 }).forEach(outDependencies::add);
+ 
+@@ -112,87 +161,137 @@ public class BomGeneratorMojo extends AbstractMojo {
+         Dependency dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-spring-boot-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot-engine-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-spring-boot-engine-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot-xml-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-spring-boot-xml-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+ 
+         // include base jars
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot-xml");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion("${project.version}");
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot");
+-        dep.setVersion(project.getVersion());
+-        outDependencies.add(dep);
++        dep.setVersion("${project.version}");
+         // include maven plugin
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-spring-boot-generator-maven-plugin");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion("${project.version}");
+         outDependencies.add(dep);
+ 
+         // include dsl starters
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-cli-connector-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-cli-connector-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-cli-debug-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-cli-debug-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-componentdsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-componentdsl-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-dsl-modeline-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-dsl-modeline-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-endpointdsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-endpointdsl-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-java-joor-dsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-java-joor-dsl-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-xml-io-dsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-xml-io-dsl-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-xml-jaxb-dsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-xml-jaxb-dsl-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-yaml-io-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-yaml-io-starter") ? "${project.version}" : camelCommunityVersion);
+         outDependencies.add(dep);
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel.springboot");
+         dep.setArtifactId("camel-yaml-dsl-starter");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion(productizedArtifacts.containsKey("camel-yaml-dsl-starter") ? "${project.version}" : camelCommunityVersion);
++        outDependencies.add(dep);
++
++        dep = new Dependency();
++        dep.setGroupId("org.fusesource");
++        dep.setArtifactId("camel-sap-starter");
++        dep.setVersion("${project.version}");
++        outDependencies.add(dep);
++        dep = new Dependency();
++        dep.setGroupId("org.fusesource");
++        dep.setArtifactId("camel-cics-starter");
++        dep.setVersion("${project.version}");
++        outDependencies.add(dep);
++
++        // Add Narayana starter and associated artifacts
++        dep = new Dependency();
++        dep.setGroupId("dev.snowdrop");
++        dep.setArtifactId("narayana-spring-boot-starter");
++        dep.setVersion(narayanaSpringBootVersion);
++        outDependencies.add(dep);
++
++        dep = new Dependency();
++        dep.setGroupId("dev.snowdrop");
++        dep.setArtifactId("narayana-spring-boot-core");
++        dep.setVersion(narayanaSpringBootVersion);
++        outDependencies.add(dep);
++
++        dep = new Dependency();
++        dep.setGroupId("dev.snowdrop");
++        dep.setArtifactId("narayana-spring-boot-recovery-controller");
++        dep.setVersion(narayanaSpringBootVersion);
++        outDependencies.add(dep);
++
++        // Add Agroal using the same version used in Narayana tests
++        String agroalVersion = resolveAgroalVersion();
++
++        dep = new Dependency();
++        dep.setGroupId("io.agroal");
++        dep.setArtifactId("agroal-spring-boot-starter");
++        dep.setVersion(agroalVersion);
++        outDependencies.add(dep);
++
++        dep = new Dependency();
++        dep.setGroupId("io.agroal");
++        dep.setArtifactId("agroal-api");
++        dep.setVersion(agroalVersion);
++        outDependencies.add(dep);
++
++        dep = new Dependency();
++        dep.setGroupId("io.agroal");
++        dep.setArtifactId("agroal-pool");
++        dep.setVersion(agroalVersion);
+         outDependencies.add(dep);
+ 
+         outDependencies.sort(Comparator.comparing(d -> (d.getGroupId() + ":" + d.getArtifactId())));
+@@ -200,13 +299,49 @@ public class BomGeneratorMojo extends AbstractMojo {
+         // include some dependencies for testing and management
+         dep = new Dependency();
+         dep.setGroupId("org.apache.camel");
++        dep.setArtifactId("camel-management");
++        dep.setVersion("${camel-version}");
++        outDependencies.add(dep);
++        dep = new Dependency();
++        dep.setGroupId("org.apache.camel");
+         dep.setArtifactId("camel-test-spring-junit5");
+-        dep.setVersion(project.getVersion());
++        dep.setVersion("${camel-version}");
+         outDependencies.add(dep);
+ 
+         return outDependencies;
+     }
+ 
++    /**
++     * Retrieves the Map representing the properties of a given artifact
++     */
++    private Map<String, String> resolveArtifactProperties(String projectGroup, String projectArtifactId, String extension, String projectVersion) {
++        DefaultArtifact artifact = new DefaultArtifact(projectGroup, projectArtifactId, extension,
++                projectVersion);
++        ArtifactRequest artifactRequest = new ArtifactRequest();
++        artifactRequest.setArtifact(artifact);
++        artifactRequest.setRepositories(RepositoryUtils.toRepos(remoteRepositories));
++        try {
++            ArtifactResult artifactResult = repositorySystem
++                    .resolveArtifact(repoSession, artifactRequest);
++            MavenXpp3Reader reader = new MavenXpp3Reader();
++            Model model = reader.read(new FileReader(artifactResult.getArtifact().getFile()));
++            return model.getProperties().entrySet().stream().collect(Collectors.toMap(
++                    e -> (String) e.getKey(),
++                    e -> (String) e.getValue()
++            ));
++        } catch (Exception e) {
++            throw new RuntimeException(String.format("unable to resolve properties in %s:$s:%s", projectGroup, projectArtifactId, projectVersion), e);
++        }
++    }
++
++    private String resolveAgroalVersion() {
++        return resolveArtifactProperties("dev.snowdrop", "narayana-spring-boot-parent", "pom",
++                narayanaSpringBootVersion).entrySet().stream().filter(entry -> "agroal.version".equals(entry.getKey()))
++                .map(Map.Entry::getValue)
++                .findFirst()
++                .orElseThrow(() -> new IllegalStateException("No agroal.version property found in narayana-spring-boot-parent"));
++    }
++
+     private Document loadBasePom() throws Exception {
+         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+         dbf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, Boolean.TRUE);
+@@ -370,4 +505,39 @@ public class BomGeneratorMojo extends AbstractMojo {
+         }
+     }
+ 
++    /**
++     * Finds dependencies from a project.
++     * E.g.: You may use this to find out witch version of <b>io.agroal:agroal-pool</b> is used by <b>me.snowdrop:narayana-spring-boot-starter-it:3.2.0</b>
++     */
++    private List<ArtifactResult> resolveProjectDependencies(String projectGroup, String projectArtifactId, String projectVersion, Predicate<Artifact> dependenciesFilter) {
++        String artifactStr = String.format("%s:%s:%s", projectGroup, projectArtifactId, projectVersion);
++        org.eclipse.aether.artifact.Artifact artifact = new DefaultArtifact(artifactStr);
++
++        ArtifactDescriptorRequest descriptorRequest = new ArtifactDescriptorRequest();
++        descriptorRequest.setArtifact(artifact);
++        descriptorRequest.setRepositories(RepositoryUtils.toRepos(remoteRepositories));
++        ArtifactDescriptorResult descriptorResult = null;
++        try {
++            descriptorResult = repositorySystem.readArtifactDescriptor(repoSession, descriptorRequest);
++        } catch (ArtifactDescriptorException e) {
++            throw new RuntimeException("Failed to read artifact descriptor", e);
++        }
++
++        CollectRequest collectRequest = new CollectRequest();
++        collectRequest.setRootArtifact(descriptorResult.getArtifact());
++        collectRequest.setDependencies(descriptorResult.getDependencies());
++        collectRequest.setManagedDependencies(descriptorResult.getManagedDependencies());
++        collectRequest.setRepositories(descriptorRequest.getRepositories());
++
++        DependencyRequest dependencyRequest = new DependencyRequest(collectRequest,
++            (node, parents) -> dependenciesFilter.test(RepositoryUtils.toArtifact(node.getArtifact()))
++        );
++
++        try {
++            return repositorySystem.resolveDependencies(repoSession, dependencyRequest).getArtifactResults();
++        } catch (DependencyResolutionException e) {
++            throw new RuntimeException("Failed to resolve dependencies", e);
++        }
++    }
++
+ }
+diff --git a/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/RequiredProductizedArtifactsReader.java b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/RequiredProductizedArtifactsReader.java
 new file mode 100644
-index 00000000000..5c0ae3156d4
+index 00000000000..dba8eb15d0a
 --- /dev/null
-+++ b/components-starter/camel-cxf-soap-starter/src/test/resources/simple-jaas.conf
-@@ -0,0 +1,19 @@
++++ b/tooling/camel-spring-boot-generator-maven-plugin/src/main/java/org/apache/camel/springboot/maven/RequiredProductizedArtifactsReader.java
+@@ -0,0 +1,58 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one or more
 + * contributor license agreements.  See the NOTICE file distributed with
@@ -20758,9 +22607,61 @@ index 00000000000..5c0ae3156d4
 + * See the License for the specific language governing permissions and
 + * limitations under the License.
 + */
-+simple-jaas{
-+  org.apache.camel.component.cxf.security.jaas.SimpleLoginModule required;
-+};
++package org.apache.camel.springboot.maven;
++import java.io.BufferedReader;
++import java.io.File;
++import java.io.FileReader;
++import java.io.IOException;
++
++import java.util.HashMap;
++
++/**
++ * Utility class to read in the list of required productized artifacts.
++ **/
++ public class RequiredProductizedArtifactsReader {
++    /**
++     * Reads in the list of required productized camel-spring-boot artifacts from the file.
++     *
++     *  @return map of required productized camel-spring-boot artifacts
++     **/
++    public static HashMap<String, Boolean> getProductizedCSBArtifacts(File requiredFile) {
++        HashMap<String, Boolean> map = new HashMap<>();
++
++        try {
++            FileReader fileReader = new FileReader(requiredFile);
++            BufferedReader br = new BufferedReader(fileReader);
++
++            String line;
++            while ((line = br.readLine()) != null) {
++                if (line.startsWith("#")) {
++                    continue;
++                }
++
++                if (!map.containsKey(line)) {
++                    map.put(line, true);
++                } else {
++                    map.replace(line, true);
++                }
++            }
++        } catch (IOException ioe) {
++            throw new RuntimeException(ioe);
++        }
++        return map;
++    }
++}
+diff --git a/tooling/pom.xml b/tooling/pom.xml
+index 94d60b2fdc8..9f66cb95293 100644
+--- a/tooling/pom.xml
++++ b/tooling/pom.xml
+@@ -41,6 +41,8 @@
+         <module>camel-spring-boot-bom</module>
+         <module>camel-starter-parent</module>
+         <module>camel-spring-boot-starter-generator</module>
++        <module>redhat-camel-spring-boot-bom-generator</module>
++        <module>redhat-patch-maven-plugin</module>
+     </modules>
+ 
+     <build>
 -- 
-2.46.0
+2.54.0 (Apple Git-157)
 

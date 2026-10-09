@@ -1,0 +1,194 @@
+{
+  "version": "4.18.5",
+  "date": "2026-10-09",
+  "previous_version": "4.18.4",
+  "spring_boot_undertow": "excluded by requested scope",
+  "cxf": {
+    "source_branch": "4.1.9-branch",
+    "source_commit": "c7034be103c049429b8d536d0515be0b52473ba5",
+    "locally_verified_coordinate": "4.1.9-rhbac-SNAPSHOT",
+    "released_coordinate": "not yet found in PNC/MRRC"
+  },
+  "community_artifacts": "Verified Apache release staging repositories; not yet published on Maven Central",
+  "configuration": "Target build configurations absent; previous 4.18.4 repository set used provisionally",
+  "test_execution": "Full reactors with test compilation, test execution skipped except Kamelets and focused regression tests",
+  "builds": [
+    {
+      "stage": "camel-build-fresh",
+      "repository": "camel",
+      "exit_code": 0,
+      "seconds": 114
+    },
+    {
+      "stage": "kamelets-build",
+      "repository": "camel-kamelets",
+      "exit_code": 0,
+      "seconds": 8
+    },
+    {
+      "stage": "fuse-components-build",
+      "repository": "fuse-components",
+      "exit_code": 0,
+      "seconds": 6
+    },
+    {
+      "stage": "narayana-bootstrap",
+      "repository": "narayana-spring-boot",
+      "exit_code": 0,
+      "seconds": 3
+    },
+    {
+      "stage": "csb-product-generation",
+      "repository": "camel-spring-boot",
+      "exit_code": 0,
+      "seconds": 3
+    },
+    {
+      "stage": "csb-validate",
+      "repository": "camel-spring-boot",
+      "exit_code": 0,
+      "seconds": 1
+    },
+    {
+      "stage": "csb-build",
+      "repository": "camel-spring-boot",
+      "exit_code": 0,
+      "seconds": 11
+    },
+    {
+      "stage": "csb-bom-install",
+      "repository": "camel-spring-boot",
+      "exit_code": 0,
+      "seconds": 2
+    },
+    {
+      "stage": "narayana-build",
+      "repository": "narayana-spring-boot",
+      "exit_code": 0,
+      "seconds": 4
+    },
+    {
+      "stage": "jbang-catalog-build",
+      "repository": "jbang-catalog",
+      "exit_code": 0,
+      "seconds": 1
+    },
+    {
+      "stage": "camel-launcher-build",
+      "repository": "camel-launcher",
+      "exit_code": 0,
+      "seconds": 9
+    },
+    {
+      "stage": "camel-upgrade-recipes-build",
+      "repository": "camel-upgrade-recipes",
+      "exit_code": 0,
+      "seconds": 3
+    },
+    {
+      "stage": "examples-build",
+      "repository": "camel-spring-boot-examples",
+      "exit_code": 0,
+      "seconds": 9
+    },
+    {
+      "stage": "sap-quickstarts-build",
+      "repository": "sap-quickstarts",
+      "exit_code": 0,
+      "seconds": 5
+    },
+    {
+      "stage": "jkube-build",
+      "repository": "eclipse-jkube",
+      "exit_code": 0,
+      "seconds": 11
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "camel",
+      "branch": "camel-4.18.5-branch",
+      "commit": "ffaa1ba7b455fce747a4608e2cc710f6d315862d"
+    },
+    {
+      "repository": "camel-spring-boot",
+      "branch": "camel-spring-boot-4.18.5-branch",
+      "commit": "62154bf013998a45350869b84e0569ecf8563496"
+    },
+    {
+      "repository": "camel-kamelets",
+      "branch": "camel-kamelets-4.18.5-branch",
+      "commit": "c40b22ce462aea720f811c78ee49dc38755dd759"
+    },
+    {
+      "repository": "fuse-components",
+      "branch": "camel-4.18.5-branch",
+      "commit": "af9eb8930fefe3922cb34a67220c9711312e9631"
+    },
+    {
+      "repository": "narayana-spring-boot",
+      "branch": "3.5.0-camel-4.18.5-branch",
+      "commit": "db376c06df7b92cfe7a85409742e9f48af3b5ee0"
+    },
+    {
+      "repository": "camel-launcher",
+      "branch": "camel-4.18.5-branch",
+      "commit": "0a6cfcf425536dca9f89f634df9187ba76f23b93"
+    },
+    {
+      "repository": "camel-upgrade-recipes",
+      "branch": "camel-4.18.5-branch",
+      "commit": "c87df9837a99823a1307b77bbe876fb05a4e9e81"
+    },
+    {
+      "repository": "camel-spring-boot-examples",
+      "branch": "camel-spring-boot-examples-4.18.5-branch",
+      "commit": "47159e02d6a200a69624ae8971e449392502ed7c"
+    },
+    {
+      "repository": "sap-quickstarts",
+      "branch": "camel-4.18.5-branch",
+      "commit": "9dcebf0b29e4207d10f5b55f4e9a3c4e966c3061"
+    },
+    {
+      "repository": "jbang-catalog",
+      "branch": "4.18.5",
+      "commit": "6fefaede2956f6a02de7cbe592e8a49fbc0ddb15"
+    },
+    {
+      "repository": "eclipse-jkube",
+      "branch": "1.19.0-camel-4.18.5",
+      "commit": "b2e5df318ce709dcb2d3a4f1694d0360f1226b52"
+    }
+  ],
+  "checks": {
+    "camel_reactor_modules": 272,
+    "cxf_reactor_modules": 183,
+    "examples_reactor_modules": 93,
+    "retained_kamelets": 121,
+    "packaged_red_hat_kamelets": 121,
+    "unresolved_red_hat_bom_properties": 0,
+    "stale_4_18_4_dependency_versions": 0,
+    "launcher_version_smoke_test": "4.18.5-SNAPSHOT",
+    "mllp_regression_tests": {
+      "tests": 5,
+      "failures": 0
+    },
+    "cxf_soap_regression_tests": {
+      "tests": 4,
+      "failures": 0
+    },
+    "kamelet_catalog_tests": {
+      "tests": 17,
+      "failures": 0
+    }
+  },
+  "scripts_verified": [
+    "Python compilation and help",
+    "Fail-fast command handling",
+    "Refusal of rejected partial patches",
+    "Empty-commit handling",
+    "Pre-patch checks against versioned upstream tags",
+    "Post-patch checks against generated trees"
+  ]
+}

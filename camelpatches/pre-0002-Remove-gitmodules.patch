@@ -1,0 +1,6 @@
+From: Federico Mariani <fmariani1@ibm.com>
+Subject: [PATCH] Remove unused upstream submodule metadata
+
+diff --git a/.gitmodules b/.gitmodules
+deleted file mode 100644
+index e69de29bb2d1..000000000000

@@ -1,0 +1,25 @@
+From: Federico Mariani <fmariani1@ibm.com>
+Subject: [PATCH] Align downstream provider and Salesforce catalog expectations
+
+diff --git a/library/camel-kamelets-catalog/src/test/java/org/apache/camel/kamelets/catalog/KameletsCatalogTest.java b/library/camel-kamelets-catalog/src/test/java/org/apache/camel/kamelets/catalog/KameletsCatalogTest.java
+index 900f7d1c3..8576bd3c4 100644
+--- a/library/camel-kamelets-catalog/src/test/java/org/apache/camel/kamelets/catalog/KameletsCatalogTest.java
++++ b/library/camel-kamelets-catalog/src/test/java/org/apache/camel/kamelets/catalog/KameletsCatalogTest.java
+@@ -91,7 +91,7 @@ public class KameletsCatalogTest {
+ 
+     @Test
+     void testGetKameletsByProvider() throws Exception {
+-        List<Kamelet> c = catalog.getKameletByProvider("Apache Software Foundation");
++        List<Kamelet> c = catalog.getKameletByProvider("Red Hat");
+         assertFalse(c.isEmpty());
+         c = catalog.getKameletByProvider("Eclipse");
+         assertTrue(c.isEmpty());
+@@ -206,7 +206,7 @@ public class KameletsCatalogTest {
+         verifyHeaders("salesforce-create-sink", 1);
+         verifyHeaders("salesforce-delete-sink", 1);
+         verifyHeaders("salesforce-update-sink", 1);
+-        verifyHeaders("salesforce-source", 21);
++        verifyHeaders("salesforce-source", 22);
+         verifyHeaders("scp-sink", 0);
+         verifyHeaders("sftp-sink", 6);
+         verifyHeaders("sftp-source", 15);

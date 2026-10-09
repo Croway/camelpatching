@@ -28,7 +28,7 @@ def print_error(text):
 def run_command(cmd, description=None, capture=False):
     if description:
         console.print(f"  [dim]→ {description}[/dim]")
-    result = subprocess.run(cmd, capture_output=capture, text=capture)
+    result = subprocess.run(cmd, capture_output=capture, text=capture, check=True)
     if result.returncode == 0 and description:
         console.print(f"  [green]✓[/green] Done")
     return result
@@ -94,7 +94,7 @@ def create_branch(repo, branch, new_branch, push_branches, version_set, parent_v
 
             run_command(
                 [
-                    "/usr/local/apache-maven-3.9.9/bin/mvn",
+                    "mvn",
                     f"-DnewVersion={snapshot_version}",
                     "-DgenerateBackupPoms=false",
                     "versions:set",
@@ -170,7 +170,8 @@ def create_branch(repo, branch, new_branch, push_branches, version_set, parent_v
         os.chdir(original_dir)
 
 
-os.environ['JAVA_HOME'] = "/opt/homebrew/Cellar/openjdk@21/21.0.8/libexec/openjdk.jdk/Contents/Home"
+if not os.environ.get("JAVA_HOME"):
+    raise SystemExit("Set JAVA_HOME to the installed JDK 21 before running this script")
 
 if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"):
     console.print(Panel("[bold cyan]CSB Create Maintenance Branches[/bold cyan]", expand=False))
@@ -216,8 +217,7 @@ PUSH_BRANCHES = args.push
 
 maintenance_dir = "maintenance"
 if os.path.exists(maintenance_dir):
-    print_info("Cleaning up previous maintenance/ directory")
-    shutil.rmtree(maintenance_dir)
+    raise SystemExit("Refusing to remove existing maintenance/ directory")
 os.makedirs(maintenance_dir)
 
 print_header("CSB Create Maintenance Branches")
@@ -231,12 +231,12 @@ repos = [
         "branch": f"camel-{PREVIOUSVERSION}-branch",
         "new_branch": f"camel-{VERSION}-branch",
         "version_set": True,
-        "parent_version": f"{VERSION}.redhat-00001",
+        "parent_version": f"{VERSION}-SNAPSHOT",
         "pom_updates": [
             {
                 "pom": "camel-sap/pom.xml",
                 "properties": {
-                    "camel-version": f"{VERSION}.redhat-00001",
+                    "camel-version": f"{VERSION}-SNAPSHOT",
                     "camel-community-version": VERSION,
                     "camel.sap.plugin.version": f"{VERSION}-SNAPSHOT",
                 },
@@ -244,7 +244,7 @@ repos = [
             {
                 "pom": "camel-cics/pom.xml",
                 "properties": {
-                    "camel-version": f"{VERSION}.redhat-00001",
+                    "camel-version": f"{VERSION}-SNAPSHOT",
                 },
             },
         ],
@@ -258,8 +258,8 @@ repos = [
             {
                 "pom": "pom.xml",
                 "properties": {
-                    "camel.version": f"{VERSION}.redhat-00001",
-                    "camel-spring-boot.version": f"{VERSION}.redhat-00001",
+                    "camel.version": f"{VERSION}-SNAPSHOT",
+                    "camel-spring-boot.version": f"{VERSION}-SNAPSHOT",
                 },
             },
         ],
@@ -270,12 +270,12 @@ repos = [
         "new_branch": f"camel-spring-boot-examples-{VERSION}-branch",
         "version_set": True,
         "version_set_recursive": True,
-        "parent_version": f"{VERSION}.redhat-00001",
+        "parent_version": f"{VERSION}-SNAPSHOT",
         "pom_updates": [
             {
                 "recursive": True,
                 "properties": {
-                    "camel-spring-boot-version": f"{VERSION}.redhat-00001",
+                    "camel-spring-boot-version": f"{VERSION}-SNAPSHOT",
                     "camel-community-version": VERSION,
                 },
             },
@@ -290,8 +290,8 @@ repos = [
             {
                 "pom": "pom.xml",
                 "properties": {
-                    "camel-version": f"{VERSION}.redhat-00001",
-                    "camel-spring-boot-version": f"{VERSION}.redhat-00001",
+                    "camel-version": f"{VERSION}-SNAPSHOT",
+                    "camel-spring-boot-version": f"{VERSION}-SNAPSHOT",
                     "camel-maven-plugin-version": VERSION,
                 },
             },
@@ -302,15 +302,15 @@ repos = [
         "branch": f"camel-{PREVIOUSVERSION}-branch",
         "new_branch": f"camel-{VERSION}-branch",
         "version_set": True,
-        "parent_version": f"{VERSION}.redhat-00001",
+        "parent_version": f"{VERSION}-SNAPSHOT",
         "pom_updates": [
             {
                 "pom": "pom.xml",
                 "properties": {
-                    "camel-version": f"{VERSION}.redhat-00001",
+                    "camel-version": f"{VERSION}-SNAPSHOT",
                     "camel-community-version": VERSION,
-                    "camel-spring-boot-version": f"{VERSION}.redhat-00001",
-                    "camel-kamelets-version": f"{VERSION}.redhat-00001",
+                    "camel-spring-boot-version": f"{VERSION}-SNAPSHOT",
+                    "camel-kamelets-version": f"{VERSION}-SNAPSHOT",
                 },
             },
         ],
@@ -324,8 +324,10 @@ repos = [
             {
                 "pom": "pom.xml",
                 "properties": {
-                    "camel-version": f"{VERSION}.redhat-00001",
-                    "camel-spring-boot-version": f"{VERSION}.redhat-00001",
+                    "camel-version": f"{VERSION}-SNAPSHOT",
+                    "camel-spring-boot-version": f"{VERSION}-SNAPSHOT",
+                    "camel-latest-version": VERSION,
+                    f"camel{VERSION.rsplit('.', 1)[0]}-lts-version": VERSION,
                 },
             },
         ],
@@ -352,6 +354,7 @@ if failed:
     print_header("⚠ Completed with errors")
     for f in failed:
         console.print(f"  [red]✗[/red] {f}")
+    sys.exit(1)
 else:
     print_header("✓ All maintenance branches created!")
     if not PUSH_BRANCHES:
