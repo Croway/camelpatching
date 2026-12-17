@@ -1,0 +1,164 @@
+From ca8f3831453857d4e83b93533e2df6ff9f35cf8b Mon Sep 17 00:00:00 2001
+From: Federico Mariani <federico.mariani.1990@gmail.com>
+Date: Wed, 16 Dec 2026 13:36:51 +0100
+Subject: [PATCH] RHBAC-572: Use community Maven plugins for Camel Main exports
+
+Keep the selected Camel BOM version and derive the community version for camel-maven-plugin and camel-repackager-maven-plugin in both Camel Main POM templates.
+---
+ .../jbang/core/commands/ExportCamelMain.java  |  4 +-
+ .../templates/main-kubernetes-pom.ftl         |  4 +-
+ .../src/main/resources/templates/main-pom.ftl |  4 +-
+ .../core/commands/ExportCamelMainTest.java    | 75 +++++++++++++++++++
+ 4 files changed, 82 insertions(+), 5 deletions(-)
+ create mode 100644 dsl/camel-jbang/camel-jbang-core/src/test/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMainTest.java
+
+diff --git a/dsl/camel-jbang/camel-jbang-core/src/main/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMain.java b/dsl/camel-jbang/camel-jbang-core/src/main/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMain.java
+index 339f0985a139..eaf223d1a33c 100644
+--- a/dsl/camel-jbang/camel-jbang-core/src/main/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMain.java
++++ b/dsl/camel-jbang/camel-jbang-core/src/main/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMain.java
+@@ -199,7 +199,7 @@ class ExportCamelMain extends Export {
+         return 0;
+     }
+ 
+-    private void createMavenPom(Path settings, Path profile, Path pom, Set<String> deps, String packageName) throws Exception {
++    void createMavenPom(Path settings, Path profile, Path pom, Set<String> deps, String packageName) throws Exception {
+         String[] ids = gav.split(":");
+ 
+         CamelCatalog catalog = new DefaultCamelCatalog();
+@@ -221,6 +221,8 @@ class ExportCamelMain extends Export {
+         model.put("Version", ids[2]);
+         model.put("JavaVersion", javaVersion);
+         model.put("CamelVersion", camelVersion);
++        // The Red Hat distribution uses community versions of these Maven plugins.
++        model.put("CamelMavenPluginVersion", camelVersion.replaceFirst("\\.(?:rhbac-)?redhat-[0-9]+$", ""));
+         if (packageName != null) {
+             model.put("MainClassname", packageName + "." + mainClassname);
+         } else {
+diff --git a/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-kubernetes-pom.ftl b/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-kubernetes-pom.ftl
+index 6e9171ca79d6..066b55748e45 100644
+--- a/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-kubernetes-pom.ftl
++++ b/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-kubernetes-pom.ftl
+@@ -163,7 +163,7 @@
+             <plugin>
+                 <groupId>org.apache.camel</groupId>
+                 <artifactId>camel-maven-plugin</artifactId>
+-                <version>[=CamelVersion]</version>
++                <version>[=CamelMavenPluginVersion]</version>
+                 <configuration>
+                     <mainClass>[=MainClassname]</mainClass>
+                 </configuration>
+@@ -179,7 +179,7 @@
+             <plugin>
+                 <groupId>org.apache.camel</groupId>
+                 <artifactId>camel-repackager-maven-plugin</artifactId>
+-                <version>[=CamelVersion]</version>
++                <version>[=CamelMavenPluginVersion]</version>
+                 <executions>
+                     <execution>
+                         <id>repackage-executable</id>
+diff --git a/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-pom.ftl b/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-pom.ftl
+index 7fcf6c241dbb..a801e791da8c 100644
+--- a/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-pom.ftl
++++ b/dsl/camel-jbang/camel-jbang-core/src/main/resources/templates/main-pom.ftl
+@@ -168,7 +168,7 @@
+             <plugin>
+                 <groupId>org.apache.camel</groupId>
+                 <artifactId>camel-maven-plugin</artifactId>
+-                <version>[=CamelVersion]</version>
++                <version>[=CamelMavenPluginVersion]</version>
+                 <configuration>
+                     <mainClass>[=MainClassname]</mainClass>
+                 </configuration>
+@@ -216,7 +216,7 @@
+             <plugin>
+                 <groupId>org.apache.camel</groupId>
+                 <artifactId>camel-repackager-maven-plugin</artifactId>
+-                <version>[=CamelVersion]</version>
++                <version>[=CamelMavenPluginVersion]</version>
+                 <executions>
+                     <execution>
+                         <id>repackage-executable</id>
+diff --git a/dsl/camel-jbang/camel-jbang-core/src/test/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMainTest.java b/dsl/camel-jbang/camel-jbang-core/src/test/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMainTest.java
+new file mode 100644
+index 000000000000..85c89d82f53f
+--- /dev/null
++++ b/dsl/camel-jbang/camel-jbang-core/src/test/java/org/apache/camel/dsl/jbang/core/commands/ExportCamelMainTest.java
+@@ -0,0 +1,75 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.apache.camel.dsl.jbang.core.commands;
++
++import java.io.Reader;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.Set;
++
++import org.apache.maven.model.Dependency;
++import org.apache.maven.model.Model;
++import org.apache.maven.model.Plugin;
++import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
++import org.junit.jupiter.api.io.TempDir;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.CsvSource;
++import picocli.CommandLine;
++
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.tuple;
++
++class ExportCamelMainTest {
++
++    @TempDir
++    Path workingDir;
++
++    @ParameterizedTest
++    @CsvSource({
++            "main-pom,4.22.1.redhat-00014,4.22.1",
++            "main-kubernetes-pom,4.18.4.redhat-00007,4.18.4",
++            "main-pom,4.22.1.rhbac-redhat-00014,4.22.1",
++            "main-pom,4.22.1-SNAPSHOT,4.22.1-SNAPSHOT",
++            "main-kubernetes-pom,4.22.1,4.22.1"
++    })
++    void shouldExportCamelBomAndMavenPluginVersions(String template, String camelVersion, String pluginVersion)
++            throws Exception {
++        ExportCamelMain command = new ExportCamelMain(new CamelJBangMain());
++        CommandLine.populateCommand(command, "--gav=com.example:hello:1.0", "--camel-version=" + camelVersion,
++                "--skip-plugins");
++        command.pomTemplateName = template + ".ftl";
++
++        Path settings = Files.createFile(workingDir.resolve("run.properties"));
++        Path profile = workingDir.resolve("application.properties");
++        Path pom = workingDir.resolve("pom.xml");
++        command.createMavenPom(settings, profile, pom, Set.of(), null);
++
++        Model model;
++        try (Reader reader = Files.newBufferedReader(pom)) {
++            model = new MavenXpp3Reader().read(reader);
++        }
++        assertThat(model.getDependencyManagement().getDependencies())
++                .extracting(Dependency::getGroupId, Dependency::getArtifactId, Dependency::getVersion)
++                .contains(tuple("org.apache.camel", "camel-bom", camelVersion));
++        assertThat(model.getBuild().getPlugins())
++                .filteredOn(plugin -> "org.apache.camel".equals(plugin.getGroupId()))
++                .extracting(Plugin::getArtifactId, Plugin::getVersion)
++                .containsExactlyInAnyOrder(
++                        tuple("camel-maven-plugin", pluginVersion),
++                        tuple("camel-repackager-maven-plugin", pluginVersion));
++    }
++}
+-- 
+2.54.0 (Apple Git-157)
+
